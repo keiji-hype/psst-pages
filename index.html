@@ -311,6 +311,15 @@ footer .logo{color:#fff;font-size:22px}
 .cerr{display:block;color:#b3123b;font-size:12.5px;min-height:0}
 .cerr:empty{display:none}
 .reachbox{margin:4px 0 6px}
+[hidden]{display:none!important}
+.signin{margin-top:6px}
+.sigl{font-weight:700;font-size:15px;margin:6px 0 10px}.sigl span{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.gbtn{width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:99px;border:2px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:15.5px;cursor:pointer}
+.gbtn:hover{border-color:var(--ink)}
+.or{display:flex;align-items:center;gap:10px;margin:12px 0 10px;color:var(--mute);font-size:13px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.sgd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#f3fbf5;border:2px solid #cfe9d6;border-radius:14px;padding:10px 14px;font-size:14px;margin-top:8px}.sgd b{overflow-wrap:anywhere}
+.lnk{all:unset;cursor:pointer;color:var(--rasp);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.agree{font-weight:500;font-size:14px;line-height:1.45;margin-top:14px}.agree a{color:var(--rasp);font-weight:700}
 @media(max-width:520px){.cfields{grid-template-columns:minmax(0,1fr)}}
 /* ===== every screen: phones, foldables, tablets, laptops, desktops, TVs ===== */
 nav{padding-left:max(clamp(16px,4vw,40px),env(safe-area-inset-left));padding-right:max(clamp(16px,4vw,40px),env(safe-area-inset-right))}
@@ -348,7 +357,16 @@ footer{padding-bottom:max(20px,env(safe-area-inset-bottom))}
     <label class="opt"><input type="radio" name="plan" value="plus"><span>Plus<small>1 year, photos, answer email</small></span>$3.99</label>
     <label class="opt"><input type="radio" name="plan" value="forever"><span>Forever<small>Never expires, your own link name</small></span>$9.99</label>
     <div id="reachBox" class="reachbox"></div>
-    <div id="emailBox" style="display:none"><label class="f" for="email" style="font-weight:700;font-size:14px;display:block;margin:8px 0 6px">Your email (we send a sign-in code, never shown to them)</label><input type="text" id="email" inputmode="email" autocomplete="email" placeholder="you@example.com"><label style="display:flex;gap:10px;align-items:center;margin-top:10px;font-size:14px"><input type="checkbox" id="adult" style="width:20px;height:20px;accent-color:var(--rasp)"> I am 18 or older, the person I'm sending this to is too, and I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and have read the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>.</label></div>
+    <div id="emailBox" style="display:none">
+      <div id="signin" class="signin">
+        <div class="sigl">Sign in to share<span>Your email and name are never shown to them.</span></div>
+        <button type="button" class="gbtn" id="gsign"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
+        <div class="or"><span>or get a sign-in link by email</span></div>
+        <input type="text" id="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email">
+      </div>
+      <div id="signedin" class="sgd" hidden><span>Signed in as <b id="who"></b></span><button type="button" class="lnk" id="signout">Sign out</button></div>
+      <label class="ckl agree"><input type="checkbox" id="adult"><span>I'm 18 or older, so is the person I'm sending this to, and I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>.</span></label>
+    </div>
     <div class="row"><button class="cta" id="pay" style="flex:1">Continue</button><button class="ib" id="dlgx">Not yet</button></div>
     <div class="msg" id="payMsg" role="status"></div>
   </div>
@@ -781,7 +799,15 @@ const SITE=(CONFIG.siteUrl||(location.origin+location.pathname).replace(/index\.
 const ERRS={not_signed_in:'Please sign in again.',account_suspended:'This account can no longer make pages.',too_many_pages_today:'You have made a lot of pages today. Try again tomorrow.',page_removed:'This page was removed.',payment_required:'This plan needs payment first.',server_error:'Our server had a problem. Please try again.'};
 const hasPhotos=d=>[...d.scenes,d.ask].some(s=>(s.bg.t==='img'&&s.bg.src)||s.els.some(e=>e.type==='img'&&e.src));
 const msg=t=>{const m=$('payMsg');m.style.display='block';m.innerHTML=t};
-$('share').onclick=()=>{lastFocus=document.activeElement;renderReachBox();$('dlg').classList.add('open');$('payMsg').style.display='none';$('emailBox').style.display=live?'block':'none';$('pay').focus()};
+$('share').onclick=()=>{lastFocus=document.activeElement;renderReachBox();$('dlg').classList.add('open');$('payMsg').style.display='none';$('emailBox').style.display=live?'block':'none';refreshSignin();$('pay').focus()};
+/* sign-in: Google or an emailed link; both come back to this page and reopen the share step */
+const HOME=location.origin+location.pathname;
+function markResume(){try{localStorage.setItem('psst-resume',String(Date.now()))}catch(e){}}
+async function refreshSignin(){if(!live)return;const {data:{session}}=await sb.auth.getSession();$('signin').hidden=!!session;$('signedin').hidden=!session;if(session)$('who').textContent=session.user.email||'your account'}
+if(live){
+ $('gsign').onclick=async()=>{markResume();const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:HOME}});if(error){try{localStorage.removeItem('psst-resume')}catch(e){}msg(/provider is not enabled|unsupported provider/i.test(error.message)?'Google sign-in isn\u2019t switched on yet. Use your email for now.':'Google sign-in didn\u2019t work: '+esc(error.message))}};
+ $('signout').onclick=async()=>{await sb.auth.signOut();refreshSignin()};
+}
 function closeDlg(){$('dlg').classList.remove('open');if(lastFocus)lastFocus.focus()}
 $('dlgx').onclick=closeDlg;$('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeDlg()});
 $('pay').onclick=async()=>{
@@ -796,13 +822,14 @@ $('pay').onclick=async()=>{
  $('pay').disabled=true;
  try{
   const {data:{session}}=await sb.auth.getSession();
-  if(!session){const email=$('email').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg('Enter your email so we can verify it is you.');return}
-   const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname+'#make'}});if(error)throw error;
-   msg('Check your email and tap the sign-in link, then press Continue again. Your draft is saved on this device.');return}
+  if(!session){const email=$('email').value.trim();if(!email){msg('Sign in with Google, or enter your email to get a sign-in link.');return}
+   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg('That email doesn\u2019t look right. Check it and try again.');return}
+   markResume();const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:HOME}});if(error)throw error;
+   msg('Check your email (and spam folder) and tap the sign-in link. It brings you back here with your draft. Then press Continue.');return}
   const r=await publish(plan);
   if(r.status==='live'){const url=`${SITE}${/\.html$/.test(SITE)?'':'/'}?p=${encodeURIComponent(r.slug)}`;msg(`Your link is live until ${new Date(r.expires_at).toLocaleString()}:<br><b>${esc(url)}</b><br><button class="chip" id="cp" style="margin-top:8px">Copy link</button>`);$('cp').onclick=()=>navigator.clipboard.writeText(url).then(()=>$('cp').textContent='Copied').catch(()=>{})}
   else msg(esc(r.message||'Your page is being checked. We will email you when it is live.'));
- }catch(err){if(err.problems&&err.problems.length)msg('Almost there:<br>'+err.problems.map(esc).join('<br>'));else msg(esc(ERRS[err.message]||('Something went wrong: '+(err.message||err))))}
+ }catch(err){const em=String(err&&err.message||err);if(err.problems&&err.problems.length)msg('Almost there:<br>'+err.problems.map(esc).join('<br>'));else if(/rate limit/i.test(em))msg('We\u2019ve sent a lot of sign-in emails just now. Check your inbox and spam folder for the latest one, or try again in a few minutes.');else if(/failed to fetch|network/i.test(em))msg('We couldn\u2019t reach the server. Check your internet connection and try again.');else msg(esc(ERRS[em]||('Something went wrong: '+em)))}
  finally{$('pay').disabled=false}
 };
 
@@ -821,6 +848,8 @@ if(live&&slug){
  })();
 }
 
+if(live&&!slug){sb.auth.getSession().then(({data})=>{let t=0;try{t=+localStorage.getItem('psst-resume')||0}catch(e){}
+ if(data.session&&t&&Date.now()-t<36e5){try{localStorage.removeItem('psst-resume')}catch(e){}$('make').scrollIntoView();$('share').click();msg('You\u2019re signed in. Press Continue to get your link.')}})}
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('fs').classList.contains('open'))closeFs();if($('dlg').classList.contains('open'))closeDlg()}});
 renderAll();
 }
