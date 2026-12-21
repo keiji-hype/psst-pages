@@ -40,6 +40,7 @@ nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;pa
 <nav>
   <a class="logo" href="#top" aria-label="Psst Pages home">psst<b>.</b></a>
   <div class="nl"><a href="#make">Make one</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#safety">Safety</a></div>
+  <button type="button" class="navmine" id="mineBtn">My pages</button>
   <a class="cta" href="#make">Start free</a>
 </nav>
 
@@ -309,6 +310,30 @@ footer .logo{color:#fff;font-size:22px}
 .deliv b{font-size:15px}.deliv small{color:var(--mute);font-size:13px;line-height:1.4}
 .deliv .lock{display:inline-block;font-weight:700;font-size:12.5px;color:var(--rasp);background:#fff0f3;border-radius:99px;padding:3px 10px;justify-self:start}
 .deliv .row{flex-wrap:nowrap}.deliv input{flex:1}
+.navmine{all:unset;cursor:pointer;color:#fff;font-weight:700;font-size:15px;padding:10px 12px;border-radius:99px;margin-left:auto}
+.navmine:hover{background:rgba(255,255,255,.14)}
+nav .nl+.navmine{margin-left:4px}
+@media(max-width:760px){nav .cta{margin-left:0}}
+@media(max-width:360px){nav .cta{display:none}}
+.mine{position:fixed;inset:0;z-index:115;background:rgba(15,10,18,.6);display:none;align-items:center;justify-content:center;padding:16px}
+.mine.open{display:flex}
+.mbox{background:var(--paper);border-radius:26px;width:100%;max-width:640px;max-height:92svh;overflow:auto;padding:20px}
+.mhead{display:flex;align-items:center;gap:8px;margin-bottom:12px;position:sticky;top:-20px;background:var(--paper);padding:6px 0 10px;z-index:2}
+.mhead h3{font-size:26px;margin-right:auto}
+.mlist{display:grid;gap:12px}
+.pc{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:10px}
+.pc .q{font:600 18px/1.25 Fredoka,system-ui,sans-serif;overflow-wrap:anywhere}
+.pc .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
+.tag{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:2px 10px;font-weight:700;font-size:12.5px;background:#f3eef0;color:var(--ink)}
+.tag.live{background:#e6f6ea;color:#17692f}.tag.wait{background:#fff6d6;color:#7a5b00}.tag.off{background:#f3eef0;color:var(--mute)}.tag.bad{background:#ffe3e8;color:#b3123b}
+.ans{border-radius:14px;padding:10px 12px;font-weight:700;font-size:15px;background:#f7f3f4;color:var(--mute)}
+.ans.yes{background:linear-gradient(90deg,#ffd23f,#ffb4c4);color:var(--ink);font-size:17px}.ans.no{background:#f3eef0;color:var(--ink)}
+.pc .row{gap:6px}.pc .chip{min-height:36px;font-size:13.5px;padding:0 12px}
+.pc .del{margin-left:auto;color:#b3123b;border-color:#f6c9d3}
+.pc .deliv{padding:10px 12px}
+.mempty{text-align:center;padding:30px 10px;display:grid;gap:12px;justify-items:center;color:var(--mute)}
+.mempty b{color:var(--ink);font-size:18px}
+@media(max-width:560px){.mine{align-items:flex-end;padding:0}.mbox{border-radius:24px 24px 0 0;max-height:94svh;padding:16px 14px max(16px,env(safe-area-inset-bottom))}.mhead{top:-16px}}
 /* sender contacts */
 .reach{width:100%;margin-top:14px}.reach small{display:block;font:700 13px Figtree,system-ui,sans-serif;opacity:.85;margin-bottom:8px}
 .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -386,6 +411,12 @@ footer{padding-bottom:max(20px,env(safe-area-inset-bottom))}
   </div>
 </div>
 <div id="recv" aria-label="Psst page"></div>
+<div class="mine" id="mine" role="dialog" aria-modal="true" aria-labelledby="mineT">
+  <div class="mbox">
+    <div class="mhead"><h3 id="mineT">My pages</h3><button type="button" class="ib" id="mineRf" aria-label="Refresh">↻</button><button type="button" class="ib" id="minex">Close</button></div>
+    <div id="mineBody" aria-live="polite"></div>
+  </div>
+</div>
 <div class="qrv" id="qrv" role="dialog" aria-modal="true" aria-labelledby="qrT">
   <div class="qbox">
     <h3 id="qrT">Your QR card</h3>
@@ -1753,7 +1784,7 @@ const msg=t=>{const m=$('payMsg');m.style.display='block';m.innerHTML=t};
 $('share').onclick=()=>{lastFocus=document.activeElement;$('dlg').classList.remove('ok');$('dlgT').textContent='Your page is ready';renderReachBox();$('dlg').classList.add('open');$('payMsg').style.display='none';$('emailBox').style.display=live?'block':'none';refreshSignin();$('pay').focus()};
 /* sign-in: Google or an emailed link; both come back to this page and reopen the share step */
 const HOME=location.origin+location.pathname;
-function markResume(){try{localStorage.setItem('psst-resume',String(Date.now()))}catch(e){}}
+function markResume(t){try{localStorage.setItem('psst-resume',String(Date.now()));localStorage.setItem('psst-resume-to',t||'share')}catch(e){}}
 async function refreshSignin(){if(!live)return;$('emailOr').hidden=$('email').hidden=!CONFIG.emailSignIn;const {data:{session}}=await sb.auth.getSession();$('signin').hidden=!!session;$('signedin').hidden=!session;if(session)$('who').textContent=session.user.email||'your account'}
 if(live){
  $('gsign').onclick=async()=>{markResume();const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:HOME}});if(error){try{localStorage.removeItem('psst-resume')}catch(e){}msg(/provider is not enabled|unsupported provider/i.test(error.message)?'Google sign-in isn\u2019t switched on yet. Use your email for now.':'Google sign-in didn\u2019t work: '+esc(error.message))}};
@@ -1766,19 +1797,19 @@ function showDone(url,r){
  msg(`<div class="done"><small style="color:var(--mute)">${r.demo?'Preview only. In the live app your real link appears here. ':''}${exp}</small><div class="url">${esc(url)}</div>
  <div class="row"><button class="chip" id="cp">Copy link</button><button class="chip" id="qrb">QR card</button></div><small style="color:var(--mute)">Send it yourself from an account they don\u2019t know, or give them the QR card, so it can\u2019t be traced to you.</small>
  <div class="deliv"><b>Let Psst send it for you</b><small>We email it from Psst, so they never see your name, number or email.</small>
- ${paid?'<div class="row"><input type="text" id="dto" inputmode="email" autocomplete="off" placeholder="their@email.com" aria-label="Their email"><button class="cta" id="dsend">Send</button></div><small id="dmsg" role="status"></small>':'<span class="lock">Plus feature \u00b7 opening soon</span>'}</div><button class="cta dark" id="okx">Done</button></div>`);$('okx').onclick=closeDlg;$('dlg').querySelector('.box').scrollTop=0;
+ ${paid?'<div class="row"><input type="text" id="dto" inputmode="email" autocomplete="off" placeholder="their@email.com" aria-label="Their email"><button class="cta" id="dsend">Send</button></div><small id="dmsg" role="status"></small>':'<span class="lock">Plus feature \u00b7 opening soon</span>'}</div><button class="cta dark" id="okx">Done</button>${r.demo?'':'<button class="lnk" id="okmine" style="justify-self:center">See all my pages and answers</button>'}</div>`);if($('okmine'))$('okmine').onclick=()=>{closeDlg();openMine()};$('okx').onclick=closeDlg;$('dlg').querySelector('.box').scrollTop=0;
  $('cp').onclick=()=>navigator.clipboard.writeText(url).then(()=>$('cp').textContent='Copied').catch(()=>{});
  $('qrb').onclick=()=>showQR(url);
  if(paid&&$('dsend'))$('dsend').onclick=()=>deliver(r.pageId,$('dto').value.trim());
 }
 const DERR={bad_email:'That email doesn\u2019t look right.',payment_required:'Sending by email is part of Plus and Forever.',already_sent:'This page has already been sent by email.',recently_sent:'You\u2019ve already sent them a page recently. Give it some time.',opted_out:'This person has asked not to receive Psst emails.',too_many_today:'You\u2019ve sent a lot today. Try again tomorrow.',not_live:'This page isn\u2019t live yet.',email_not_set_up:'Email sending isn\u2019t switched on yet.',send_failed:'The email couldn\u2019t be sent. Try again in a minute.'};
-async function deliver(pageId,email){const m=$('dmsg');
+async function deliver(pageId,email,btn,m,inp,onOk){btn=btn||$('dsend');m=m||$('dmsg');inp=inp||$('dto');
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){m.textContent=DERR.bad_email;return}
- $('dsend').disabled=true;m.textContent='Sending\u2026';
+ btn.disabled=true;m.textContent='Sending\u2026';
  try{const {data,error}=await sb.functions.invoke('deliver-page',{body:{pageId,email}});
   if(error){let b={};try{b=await error.context.json()}catch(e){}throw new Error(b.error||error.message)}
-  m.textContent='Sent! It\u2019s on its way from Psst.';$('dto').value='';}
- catch(e){m.textContent=DERR[e.message]||('Couldn\u2019t send: '+e.message);$('dsend').disabled=false}}
+  m.textContent='Sent! It\u2019s on its way from Psst.';inp.value='';if(onOk)onOk();}
+ catch(e){m.textContent=DERR[e.message]||('Couldn\u2019t send: '+e.message);btn.disabled=false}}
 function closeDlg(){$('dlg').classList.remove('open');if(lastFocus)lastFocus.focus()}
 $('dlgx').onclick=closeDlg;$('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeDlg()});
 $('pay').onclick=async()=>{
@@ -1805,6 +1836,54 @@ $('pay').onclick=async()=>{
  finally{$('pay').disabled=false}
 };
 
+/* ======================= MY PAGES ======================= */
+const DEMO_PAGES=[
+ {id:'d1',slug:'example1',status:'live',plan:'plus',expires_at:new Date(Date.now()+300*864e5).toISOString(),answer:'yes',answered_at:new Date(Date.now()-36e5).toISOString(),published_at:new Date(Date.now()-864e5).toISOString(),mode:'guess',question:'Would you go for coffee with me?',emailed:true},
+ {id:'d2',slug:'example2',status:'live',plan:'free',expires_at:new Date(Date.now()+30*36e5).toISOString(),answer:null,published_at:new Date(Date.now()-18*36e5).toISOString(),mode:'anon',question:'Will you be my Valentine?',emailed:false},
+ {id:'d3',slug:'example3',status:'live',plan:'free',expires_at:new Date(Date.now()-864e5).toISOString(),answer:'no',answered_at:new Date(Date.now()-2*864e5).toISOString(),published_at:new Date(Date.now()-3*864e5).toISOString(),mode:'signed',question:'Can we start again?',emailed:false}];
+let mineLast=null,mineDel=null;
+const fmt=d=>new Date(d).toLocaleString([], {day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+const linkOf=sl=>`${SITE}${/\.html$/.test(SITE)?'':'/'}?p=${encodeURIComponent(sl)}`;
+function pageState(p){const expired=p.expires_at&&new Date(p.expires_at)<new Date();
+ if(p.status==='removed')return['bad','Taken down'];if(p.status==='held')return['wait','Being checked'];
+ if(p.status==='draft')return['off','Offline (edited)'];if(expired)return['off','Expired'];return['live','Live']}
+function mineCard(p){const [cls,label]=pageState(p),paid=p.plan==='plus'||p.plan==='forever',isLive=cls==='live';
+ const when=p.expires_at?(new Date(p.expires_at)<new Date()?`Ended ${fmt(p.expires_at)}`:`Until ${fmt(p.expires_at)}`):'Never expires';
+ const ans=p.answer==='yes'?`<div class="ans yes">They said YES \u{1F389}<br><small style="font-weight:600">${fmt(p.answered_at||p.published_at)}</small></div>`:p.answer==='no'?`<div class="ans no">They said no<br><small style="font-weight:500;color:var(--mute)">It took courage to ask, and you asked.</small></div>`:`<div class="ans">${isLive?'No answer yet':'No answer'}</div>`;
+ const mode={signed:'Signed',anon:'Anonymous',guess:'Guess who'}[p.mode]||'';
+ let h=`<article class="pc" data-id="${esc(p.id)}"><div class="q">${esc(p.question||'Your page')}</div>
+ <div class="meta"><span class="tag ${cls}">${esc(label)}</span><span class="tag">${p.plan==='free'?'Free':p.plan==='plus'?'Plus':'Forever'}</span>${mode?`<span>${mode}</span>`:''}${isLive||cls==='off'?`<span>\u00b7 ${when}</span>`:''}${p.emailed?'<span class="tag">Emailed by Psst</span>':''}</div>${ans}${cls==='wait'?'<small class="hint">Our safety check wanted a person to look at this one. If it\u2019s fine, it goes live and the link starts working.</small>':''}${label.startsWith('Offline')?'<small class="hint">Open the editor and press Share to put your changes live.</small>':''}`;
+ if(isLive){h+=`<div class="row"><button class="chip" data-m="copy">Copy link</button><button class="chip" data-m="qr">QR card</button>${paid&&!p.emailed?'<button class="chip" data-m="mail">Email it for me</button>':''}<button class="chip del" data-m="del">${mineDel===p.id?'Tap again to delete':'Delete'}</button></div>`;
+  if(paid&&!p.emailed)h+=`<div class="deliv" data-box="mail" hidden><small>We email it from Psst, so they never see your name, number or email.</small><div class="row"><input type="text" inputmode="email" autocomplete="off" placeholder="their@email.com" aria-label="Their email"><button class="cta" data-m="send">Send</button></div><small role="status"></small></div>`}
+ else h+=`<div class="row"><button class="chip del" data-m="del">${mineDel===p.id?'Tap again to delete':'Delete'}</button></div>`;
+ return h+'</article>'}
+async function loadMine(){const B=$('mineBody');
+ if(!live){mineLast=DEMO_PAGES;B.innerHTML=`<p class="hint" style="margin-bottom:10px">Preview with example pages. In the live app, your real pages and answers show here.</p><div class="mlist">${DEMO_PAGES.map(mineCard).join('')}</div>`;return}
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session){B.innerHTML=`<div class="mempty"><b>Sign in to see your pages</b><span>Use the same Google account you shared them with.</span><button type="button" class="gbtn" id="mineG" style="max-width:320px">${$('gsign').innerHTML}</button></div>`;
+  $('mineG').onclick=async()=>{markResume('mine');const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:HOME}});if(error)B.insertAdjacentHTML('beforeend','<p class="hint">Google sign-in didn\u2019t work. Try again.</p>')};return}
+ B.innerHTML='<p class="hint">Loading\u2026</p>';
+ const {data,error}=await sb.rpc('my_pages');
+ if(error){B.innerHTML='<p class="hint">Couldn\u2019t load your pages. Check your connection and tap \u21bb to try again.</p>';return}
+ mineLast=data||[];
+ B.innerHTML=mineLast.length?`<p class="hint" style="margin-bottom:10px">Signed in as ${esc(session.user.email||'you')}</p><div class="mlist">${mineLast.map(mineCard).join('')}</div>`:`<div class="mempty"><b>No pages yet</b><span>Pages you share show up here, with their answers.</span><button class="cta" id="mineMake">Make one</button></div>`;
+ if($('mineMake'))$('mineMake').onclick=()=>{closeMine();$('make').scrollIntoView()}}
+let mineFocus=null;
+async function openMine(){mineFocus=document.activeElement;mineDel=null;$('mine').classList.add('open');document.body.style.overflow='hidden';await loadMine();$('minex').focus()}
+function closeMine(){$('mine').classList.remove('open');document.body.style.overflow='';if(mineFocus)mineFocus.focus()}
+$('mineBtn').onclick=openMine;$('minex').onclick=closeMine;$('mineRf').onclick=()=>{mineDel=null;loadMine()};
+$('mine').addEventListener('click',async e=>{if(e.target.id==='mine'){closeMine();return}
+ const b=e.target.closest('[data-m]');if(!b)return;const card=b.closest('.pc'),p=(mineLast||[]).find(x=>String(x.id)===card.dataset.id);if(!p)return;const a=b.dataset.m;
+ if(a==='copy')navigator.clipboard.writeText(linkOf(p.slug)).then(()=>{b.textContent='Copied'}).catch(()=>{});
+ else if(a==='qr')showQR(linkOf(p.slug));
+ else if(a==='mail'){const box=card.querySelector('[data-box="mail"]');box.hidden=!box.hidden;if(!box.hidden)box.querySelector('input').focus()}
+ else if(a==='send'){const box=card.querySelector('[data-box="mail"]'),inp=box.querySelector('input'),st=box.querySelector('[role=status]');
+  if(!live){st.textContent='In the live app, Psst emails it from our address.';return}
+  deliver(p.id,inp.value.trim(),b,st,inp,()=>{p.emailed=true;setTimeout(loadMine,1500)})}
+ else if(a==='del'){if(mineDel!==p.id){mineDel=p.id;b.textContent='Tap again to delete';return}
+  if(!live){mineLast=mineLast.filter(x=>x!==p);DEMO_PAGES.splice(DEMO_PAGES.indexOf(p),1);mineDel=null;loadMine();return}
+  b.disabled=true;const {error}=await sb.from('pages').delete().eq('id',p.id);if(error){b.textContent='Couldn\u2019t delete';b.disabled=false;return}mineDel=null;loadMine()}});
+
 /* "Don't send me Psst pages by email" links look like ?optout=<hash> */
 const optTok=new URLSearchParams(location.search).get('optout');
 if(live&&optTok){(async()=>{const R=$('recv');R.classList.add('open');document.body.style.overflow='hidden';
@@ -1828,8 +1907,10 @@ if(live&&slug){
 }
 
 if(live&&!slug){sb.auth.getSession().then(({data})=>{let t=0;try{t=+localStorage.getItem('psst-resume')||0}catch(e){}
- if(data.session&&t&&Date.now()-t<36e5){try{localStorage.removeItem('psst-resume')}catch(e){}$('make').scrollIntoView();$('share').click();msg('You\u2019re signed in. Press Continue to get your link.')}})}
-addEventListener('keydown',e=>{if(e.key==='Escape'){if($('qrv').classList.contains('open')){closeQR();return}if($('fs').classList.contains('open'))closeFs();if($('dlg').classList.contains('open'))closeDlg()}});
+ if(data.session&&t&&Date.now()-t<36e5){let to='share';try{to=localStorage.getItem('psst-resume-to')||'share';localStorage.removeItem('psst-resume');localStorage.removeItem('psst-resume-to')}catch(e){}
+  if(to==='mine'){openMine();return}
+  $('make').scrollIntoView();$('share').click();msg('You\u2019re signed in. Press Continue to get your link.')}})}
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('qrv').classList.contains('open')){closeQR();return}if($('mine').classList.contains('open')){closeMine();return}if($('fs').classList.contains('open'))closeFs();if($('dlg').classList.contains('open'))closeDlg()}});
 renderAll();
 }
 </script>
