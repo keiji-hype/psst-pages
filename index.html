@@ -361,7 +361,7 @@ footer{padding-bottom:max(20px,env(safe-area-inset-bottom))}
       <div id="signin" class="signin">
         <div class="sigl">Sign in to share<span>Your email and name are never shown to them.</span></div>
         <button type="button" class="gbtn" id="gsign"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
-        <div class="or"><span>or get a sign-in link by email</span></div>
+        <div class="or" id="emailOr"><span>or get a sign-in link by email</span></div>
         <input type="text" id="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email">
       </div>
       <div id="signedin" class="sgd" hidden><span>Signed in as <b id="who"></b></span><button type="button" class="lnk" id="signout">Sign out</button></div>
@@ -381,7 +381,8 @@ footer{padding-bottom:max(20px,env(safe-area-inset-bottom))}
    (see backend/SETUP.md). Leave empty to run as an offline prototype. */
 /* From Supabase > Project Settings > API Keys (see backend/SETUP.md). The publishable key is safe to publish.
    siteUrl: leave empty to use wherever this page is hosted; set it to https://psst.page once you own the domain. */
-const CONFIG={supabaseUrl:'https://wihcwhlkgnanwfhesmxy.supabase.co',supabaseAnonKey:'sb_publishable_8HJ8QYH4P7Qk0O3vRaITZA_KxSFLlHd',siteUrl:''};
+const CONFIG={supabaseUrl:'https://wihcwhlkgnanwfhesmxy.supabase.co',supabaseAnonKey:'sb_publishable_8HJ8QYH4P7Qk0O3vRaITZA_KxSFLlHd',siteUrl:'',
+  emailSignIn:false /* turn on once custom email (SMTP) is set up in Supabase; the free built-in email only reaches your own address */};
 
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const W=360,H=640;
@@ -803,7 +804,7 @@ $('share').onclick=()=>{lastFocus=document.activeElement;renderReachBox();$('dlg
 /* sign-in: Google or an emailed link; both come back to this page and reopen the share step */
 const HOME=location.origin+location.pathname;
 function markResume(){try{localStorage.setItem('psst-resume',String(Date.now()))}catch(e){}}
-async function refreshSignin(){if(!live)return;const {data:{session}}=await sb.auth.getSession();$('signin').hidden=!!session;$('signedin').hidden=!session;if(session)$('who').textContent=session.user.email||'your account'}
+async function refreshSignin(){if(!live)return;$('emailOr').hidden=$('email').hidden=!CONFIG.emailSignIn;const {data:{session}}=await sb.auth.getSession();$('signin').hidden=!!session;$('signedin').hidden=!session;if(session)$('who').textContent=session.user.email||'your account'}
 if(live){
  $('gsign').onclick=async()=>{markResume();const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:HOME}});if(error){try{localStorage.removeItem('psst-resume')}catch(e){}msg(/provider is not enabled|unsupported provider/i.test(error.message)?'Google sign-in isn\u2019t switched on yet. Use your email for now.':'Google sign-in didn\u2019t work: '+esc(error.message))}};
  $('signout').onclick=async()=>{await sb.auth.signOut();refreshSignin()};
@@ -822,7 +823,7 @@ $('pay').onclick=async()=>{
  $('pay').disabled=true;
  try{
   const {data:{session}}=await sb.auth.getSession();
-  if(!session){const email=$('email').value.trim();if(!email){msg('Sign in with Google, or enter your email to get a sign-in link.');return}
+  if(!session){const email=CONFIG.emailSignIn?$('email').value.trim():'';if(!email){msg(CONFIG.emailSignIn?'Sign in with Google, or enter your email to get a sign-in link.':'Tap \u201cContinue with Google\u201d above to sign in first.');return}
    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg('That email doesn\u2019t look right. Check it and try again.');return}
    markResume();const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:HOME}});if(error)throw error;
    msg('Check your email (and spam folder) and tap the sign-in link. It brings you back here with your draft. Then press Continue.');return}
