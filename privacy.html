@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy Notice · Notis Privasi · Psst Pages</title>
+<meta name="description" content="How Psst Pages collects, uses and protects personal data. In English and Bahasa Melayu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<!--
+  BEFORE LAUNCH, fill in every highlighted [ ... ] item in BOTH languages (search this file for class="fill"):
+  business name, SSM number, support email, business address, and the person who handles privacy.
+  If you don't use one of the providers listed in section 7 (e.g. OpenAI moderation or Resend), remove its row in both languages.
+-->
+<style>
+:root{--rasp:#d7264f;--ink:#1d1020;--paper:#fff8f6;--blush:#ffe3e8;--sun:#ffd23f;--mute:#6f5a66;--line:#f0d7dd}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--rasp);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:10px max(clamp(16px,4vw,40px),env(safe-area-inset-left));background:var(--rasp);color:#fff}
+.logo{font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:26px;text-decoration:none;color:#fff}
+.logo b{color:var(--sun)}
+.cta{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--sun);color:var(--ink);font-weight:700;text-decoration:none}
+header{background:var(--rasp);color:#fff;padding:clamp(32px,6vw,64px) clamp(16px,4vw,40px) clamp(40px,6vw,72px)}
+header .in{max-width:1100px;margin:0 auto}
+header h1{font-size:clamp(40px,7vw,72px)}
+header p{margin:14px 0 0;color:#ffe9ee;max-width:42em;font-size:clamp(16px,2vw,19px)}
+.meta{display:inline-block;margin-top:18px;background:rgba(255,255,255,.16);padding:6px 14px;border-radius:99px;font-weight:600;font-size:14px}
+.page{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 80px;display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+@media(min-width:1000px){.page{grid-template-columns:250px minmax(0,1fr)}}
+.toc{position:relative}
+.toc nav{all:unset;display:block;position:sticky;top:84px;margin-top:40px;font-size:14.5px}
+.toc summary{list-style:none;cursor:default}.toc summary::-webkit-details-marker{display:none}
+.toc b{display:block;font:700 13px Figtree,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.toc a{display:block;padding:5px 10px;border-radius:8px;color:var(--ink);text-decoration:none}
+.toc a:hover{background:var(--blush)}
+@media(max-width:999px){.toc nav{position:static;margin-top:28px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px}.toc summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:32px}.toc summary b{margin:0}.toc summary::after{content:"Show";font-weight:700;font-size:14px;color:var(--rasp)}.toc details[open] summary::after{content:"Hide"}.toc details[open] ol{margin-top:10px}.toc ol{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
+main{max-width:760px}
+.short{margin-top:-28px;background:#fff;border:2px solid var(--ink);border-radius:24px;padding:24px clamp(18px,3vw,30px);box-shadow:6px 6px 0 var(--sun)}
+@media(max-width:999px){.short{margin-top:28px}}
+.short h2{font-size:26px;margin-bottom:6px}
+.short p{margin:0 0 10px;color:var(--mute)}
+.short ul{margin:0;padding-left:20px;display:grid;gap:6px}
+section{padding-top:40px}
+section h2{font-size:clamp(24px,3.4vw,30px);display:flex;gap:12px;align-items:baseline}
+section h2 span{font-size:.62em;color:#fff;background:var(--rasp);border-radius:99px;min-width:1.9em;height:1.9em;display:inline-grid;place-items:center;flex:none;transform:translateY(-.1em)}
+section h3{font-size:19px;margin:22px 0 6px}
+section p,section li{color:#33232c}
+section ul,section ol{padding-left:22px}
+section li{margin:5px 0}
+.note{background:var(--blush);border-radius:16px;padding:14px 18px;margin:16px 0;font-size:16px}
+.note b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15.5px;background:#fff;border-radius:16px;overflow:hidden;border:2px solid var(--line)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#fff5f7;font-weight:700}
+tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto}
+.fill{background:var(--sun);color:var(--ink);border-radius:6px;padding:0 6px;font-weight:700}
+footer{background:var(--ink);color:#e9dfe4;padding:28px clamp(16px,4vw,40px) max(28px,env(safe-area-inset-bottom));font-size:14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer a{color:#fff}
+@media(max-width:400px){body{font-size:16px}.cta{padding:0 14px}}
+@media(min-width:1800px){body>nav,body>header,body>.page,body>footer{zoom:1.25}html{scroll-padding-top:105px}}
+@media(min-width:2400px){body>nav,body>header,body>.page,body>footer{zoom:1.6}html{scroll-padding-top:135px}}
+@media(min-width:3200px){body>nav,body>header,body>.page,body>footer{zoom:2.1}html{scroll-padding-top:176px}}
+@media print{nav,.toc,footer{display:none}header{background:none;color:var(--ink);padding:0}header p,.meta{color:var(--ink);background:none;padding:0}.page{display:block}.short{box-shadow:none}a{color:var(--ink)}}
+
+.lede{margin:28px 0 0;font-size:16px;color:var(--mute)}
+.langs{display:inline-flex;margin-top:18px;margin-left:10px;background:rgba(255,255,255,.16);border-radius:99px;padding:4px;vertical-align:middle}
+.langs button{all:unset;cursor:pointer;min-height:36px;padding:0 14px;border-radius:99px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;color:#fff}
+.langs button[aria-pressed=true]{background:#fff;color:var(--rasp)}
+.langs button:focus-visible{outline:3px solid var(--sun)}
+[data-lang]{display:none}
+body.l-en [data-lang=en],body.l-ms [data-lang=ms]{display:grid}
+body.l-en span[data-lang=en],body.l-ms span[data-lang=ms],body.l-en p[data-lang=en],body.l-ms p[data-lang=ms],body.l-en h1[data-lang=en],body.l-ms h1[data-lang=ms]{display:block}
+body.l-en span[data-lang=en].meta,body.l-ms span[data-lang=ms].meta{display:inline-block}
+@media print{.langs{display:none}}
+@media(max-width:560px){table,tbody,tr,td{display:block;width:100%}table tr:first-child{display:none}tr{padding:10px 14px;border-bottom:1px solid var(--line)}tr:last-child{border-bottom:0}td{border:0;padding:3px 0}td::before{content:attr(data-label);display:block;font:700 11.5px Figtree,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}}
+</style>
+</head>
+<body class="l-en">
+<nav aria-label="Site">
+  <a class="logo" href="./" aria-label="Psst Pages home">psst<b>.</b></a>
+  <a class="cta" href="./#make"><span data-lang="en">Make a page</span><span data-lang="ms">Buat halaman</span></a>
+</nav>
+
+<header>
+  <div class="in">
+    <h1 data-lang="en">Privacy Notice</h1>
+    <h1 data-lang="ms">Notis Privasi</h1>
+    <p data-lang="en">What we collect, why, who we share it with, and the choices you have. Issued under section 7 of Malaysia's Personal Data Protection Act 2010.</p>
+    <p data-lang="ms">Data yang kami kumpul, tujuannya, pihak yang menerimanya dan pilihan yang anda ada. Dikeluarkan di bawah seksyen 7 Akta Perlindungan Data Peribadi 2010 Malaysia.</p>
+    <span class="meta" data-lang="en">Last updated 21 December 2026</span><span class="meta" data-lang="ms">Kemas kini terakhir 21 Disember 2026</span>
+    <span class="langs" role="group" aria-label="Language / Bahasa"><button type="button" data-set="en" aria-pressed="true" lang="en">English</button><button type="button" data-set="ms" aria-pressed="false" lang="ms">Bahasa Melayu</button></span>
+  </div>
+</header>
+
+<div class="page" data-lang="en" lang="en">
+  <aside class="toc">
+    <nav aria-label="Contents">
+      <details class="tocd" open><summary><b>Contents</b></summary>
+      <ol>
+        <li><a href="#en-who">1. Who is responsible</a></li>
+        <li><a href="#en-collect">2. What we collect</a></li>
+        <li><a href="#en-why">3. Why we use it</a></li>
+        <li><a href="#en-required">4. What you must give us</a></li>
+        <li><a href="#en-recipients">5. If you received a page</a></li>
+        <li><a href="#en-sensitive">6. Sensitive data and under-18s</a></li>
+        <li><a href="#en-share">7. Who we share it with</a></li>
+        <li><a href="#en-transfer">8. Data sent outside Malaysia</a></li>
+        <li><a href="#en-keep">9. How long we keep it</a></li>
+        <li><a href="#en-device">10. Storage on your device</a></li>
+        <li><a href="#en-security">11. How we protect it</a></li>
+        <li><a href="#en-rights">12. Your rights and choices</a></li>
+        <li><a href="#en-changes">13. Changes to this notice</a></li>
+        <li><a href="#en-contact">14. Contact and complaints</a></li>
+      </ol>
+      </details>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="short" role="note">
+      <h2>The short version</h2>
+      <p>This doesn't replace the full notice below, but it's the heart of it.</p>
+      <ul>
+        <li><b>We collect very little:</b> your email, the pages you make, the answer you get and, only if you add them, your contacts.</li>
+        <li><b>Recipients don't need an account.</b> We don't ask for their name.</li>
+        <li><b>We never sell your data</b>, show ads or track you around the web.</li>
+        <li><b>Your contacts are only shown if you choose</b>, and only after a yes.</li>
+        <li><b>Pages are deleted after they expire</b>, and you can ask us to delete everything sooner.</li>
+        <li><b>You can see, correct, download or delete your data</b> at any time by emailing us.</li>
+      </ul>
+    </div>
+
+    <p class="lede">This notice explains how Psst Pages handles personal data. It follows Malaysia's Personal Data Protection Act 2010 (PDPA), and data protection laws such as the EU and UK GDPR where they apply to you. It's issued in English and Bahasa Melayu as the PDPA requires. If the two versions differ, the English version applies.</p>
+
+    <section id="en-who">
+      <h2><span>1</span>Who is responsible</h2>
+      <p>Psst Pages is run by <span class="fill">[your name or registered business name]</span>, SSM registration number <span class="fill">[SSM number]</span>, Malaysia. We decide how and why your personal data is used, which makes us the "data controller".</p>
+      <p>For any privacy question or request, email <span class="fill">[support email]</span>. <span class="fill">[name of the person handling privacy]</span> handles privacy matters.</p>
+    </section>
+
+    <section id="en-collect">
+      <h2><span>2</span>What we collect</h2>
+      <div class="tw"><table>
+        <tr><th>Data</th><th>Whose</th><th>Where it comes from</th></tr>
+        <tr><td data-label="Data"><b>Email address</b> and a sign-in record (when you signed in)</td><td data-label="Whose">Senders</td><td data-label="Where it comes from">You, when you sign in to share a page</td></tr>
+        <tr><td data-label="Data"><b>Your pages:</b> words, design, photos you upload, the name you sign with and any hints</td><td data-label="Whose">Senders, and anyone the sender writes about</td><td data-label="Where it comes from">You, through the editor</td></tr>
+        <tr><td data-label="Data"><b>Your contacts</b> (only if you add them): your WhatsApp number and your Instagram, TikTok, Telegram, Snapchat, X or Facebook usernames</td><td data-label="Whose">Senders</td><td data-label="Where it comes from">You, through the editor or share step</td></tr>
+        <tr><td data-label="Data"><b>The answer</b> (yes or no) and when it was given</td><td data-label="Whose">Recipients</td><td data-label="Where it comes from">The recipient, by tapping a button</td></tr>
+        <tr><td data-label="Data"><b>Reports</b>: the reason given, and a scrambled (hashed) version of the reporter's IP address that can't be turned back into the address</td><td data-label="Whose">Anyone who reports a page</td><td data-label="Where it comes from">The person reporting</td></tr>
+        <tr><td data-label="Data"><b>Safety records</b>: why a page was held or removed, and whether an account is banned</td><td data-label="Whose">Senders</td><td data-label="Where it comes from">Our automated checks and our reviewers</td></tr>
+        <tr><td data-label="Data"><b>Payment records</b> (once paid plans open): amount, plan, date, the Stripe payment reference, and billing details Stripe passes to us, such as your email and country</td><td data-label="Whose">Buyers</td><td data-label="Where it comes from">Stripe, our payment provider. <b>We never receive your full card number.</b></td></tr>
+        <tr><td data-label="Data"><b>Technical data</b>: IP address, browser and device type, and the time of each request</td><td data-label="Whose">Everyone who visits</td><td data-label="Where it comes from">Your browser, automatically, recorded briefly by our hosting providers</td></tr>
+      </table></div>
+      <p>We don't use analytics or advertising trackers, and we don't buy data about you from anyone.</p>
+    </section>
+
+    <section id="en-why">
+      <h2><span>3</span>Why we use it</h2>
+      <div class="tw"><table>
+        <tr><th>Purpose</th><th>Data used</th><th>Legal basis (GDPR)</th></tr>
+        <tr><td data-label="Purpose">Signing you in and linking pages to your account</td><td data-label="Data used">Email, sign-in record</td><td data-label="Legal basis (GDPR)">To provide the service you asked for (contract)</td></tr>
+        <tr><td data-label="Purpose">Saving your pages and showing them to people who have the link</td><td data-label="Data used">Pages, photos</td><td data-label="Legal basis (GDPR)">Contract</td></tr>
+        <tr><td data-label="Purpose">Showing your name and contacts after a yes, if you chose that</td><td data-label="Data used">Name on the page, contacts</td><td data-label="Legal basis (GDPR)">Your consent, which you can withdraw at any time</td></tr>
+        <tr><td data-label="Purpose">Recording the answer and showing it to the sender (and emailing paid senders)</td><td data-label="Data used">Answer, time, email</td><td data-label="Legal basis (GDPR)">Contract</td></tr>
+        <tr><td data-label="Purpose">Keeping people safe: automated checks, human review of held or reported pages, banning abusers, preventing report abuse</td><td data-label="Data used">Pages, reports, hashed IP, safety records, email</td><td data-label="Legal basis (GDPR)">Our legitimate interest, and everyone's, in a safe service</td></tr>
+        <tr><td data-label="Purpose">Taking payments, giving refunds and keeping tax records</td><td data-label="Data used">Payment records, email</td><td data-label="Legal basis (GDPR)">Contract and legal obligation</td></tr>
+        <tr><td data-label="Purpose">Answering your messages and requests</td><td data-label="Data used">Whatever you send us</td><td data-label="Legal basis (GDPR)">Contract or legitimate interest</td></tr>
+        <tr><td data-label="Purpose">Responding to lawful requests from the police, courts or regulators, and protecting people from serious harm</td><td data-label="Data used">Whatever is needed for the request</td><td data-label="Legal basis (GDPR)">Legal obligation, or vital or legitimate interests</td></tr>
+        <tr><td data-label="Purpose">Keeping the service running and fixing problems</td><td data-label="Data used">Technical data</td><td data-label="Legal basis (GDPR)">Legitimate interest</td></tr>
+      </table></div>
+      <p>We will <b>never</b> sell your data, use your pages for advertising, show them publicly or use them to train AI models without asking you first.</p>
+      <p>If you're in Malaysia, we process your data with your consent, which you give by using Psst Pages after being shown this notice. We also rely on the other grounds the PDPA allows, such as performing our contract with you and complying with the law.</p>
+    </section>
+
+    <section id="en-required">
+      <h2><span>4</span>What you must give us</h2>
+      <ul>
+        <li><b>To share a page</b>, you must give us an email address. Without it we can't verify you, so you can't share. You can still use the editor and preview without one.</li>
+        <li><b>Your page content</b> is up to you. Don't include anyone's private details.</li>
+        <li><b>Contacts are optional.</b> If you don't add any, the recipient simply sees no "message them" buttons.</li>
+        <li><b>To buy a plan</b>, you must give Stripe your payment details.</li>
+      </ul>
+    </section>
+
+    <section id="en-recipients">
+      <h2><span>5</span>If you received a page</h2>
+      <ul>
+        <li>You don't need an account, and we don't ask who you are.</li>
+        <li>We store your answer and the time you gave it, and show the answer to the sender.</li>
+        <li>If the sender wrote about you or used a photo of you, they're responsible for that content, under our <a href="terms.html#rules">Terms</a>. If you want it taken down, tap <b>"Report this page"</b>, which takes the page offline straight away, or email us.</li>
+        <li>If you report a page, we keep the reason and a hashed version of your IP address, which stops the report button being abused. We never tell the sender who reported them.</li>
+      </ul>
+    </section>
+
+    <section id="en-sensitive">
+      <h2><span>6</span>Sensitive data and under-18s</h2>
+      <p>We don't ask for sensitive personal data, such as health, religious or political information, or information about crimes. Please don't put it in your pages. If you choose to include it anyway, we only use it to deliver and safety-check the page you asked us to send.</p>
+      <p>Psst Pages is only for people aged 18 and over. We don't knowingly collect data from anyone under 18. If we learn that a page involves someone under 18, we take it down and delete the related data, unless we need to keep it to report a crime.</p>
+    </section>
+
+    <section id="en-share">
+      <h2><span>7</span>Who we share it with</h2>
+      <h3>The person you send your page to</h3>
+      <p>They see your page. They see your name only if you signed it or chose to reveal it and they said yes, and your contacts only if you added them and they said yes.</p>
+      <h3>Service providers who work for us</h3>
+      <p>These providers process data only on our instructions, under contracts that require them to protect it.</p>
+      <div class="tw"><table>
+        <tr><th>Provider</th><th>What they do</th><th>Where</th></tr>
+        <tr><td data-label="Provider">Supabase</td><td data-label="What they do">Database, photo storage, sign-in and our server code</td><td data-label="Where">Singapore</td></tr>
+        <tr><td data-label="Provider">GitHub (Microsoft)</td><td data-label="What they do">Hosting the website files</td><td data-label="Where">Worldwide network</td></tr>
+        <tr><td data-label="Provider">Stripe</td><td data-label="What they do">Payments and refunds</td><td data-label="Where">United States and other countries</td></tr>
+        <tr><td data-label="Provider">Resend</td><td data-label="What they do">Sign-in and "they answered" emails</td><td data-label="Where">United States</td></tr>
+        <tr><td data-label="Provider">OpenAI</td><td data-label="What they do">Automated checks on the text of pages. We send the page's text only, never your email or account details.</td><td data-label="Where">United States</td></tr>
+        <tr><td data-label="Provider">Google Fonts and jsDelivr</td><td data-label="What they do">Delivering fonts and code to your browser. They receive your IP address when your browser loads them.</td><td data-label="Where">Worldwide network</td></tr>
+      </table></div>
+      <h3>Authorities and legal requests</h3>
+      <p>We share data with the police, courts, the Malaysian Communications and Multimedia Commission (MCMC) or other authorities when the law requires it. We also share it when we honestly believe it's needed to prevent death or serious harm, especially to a child. Where it's lawful and safe, we'll tell you.</p>
+      <h3>If the business changes hands</h3>
+      <p>If Psst Pages is sold or merged, your data may pass to the new owner. They must keep following this notice, or tell you before anything changes.</p>
+    </section>
+
+    <section id="en-transfer">
+      <h2><span>8</span>Data sent outside Malaysia</h2>
+      <p>Our providers store or process data outside Malaysia, mainly in Singapore and the United States. We only make these transfers in the ways section 129 of the PDPA allows: to places with comparable protection, or with safeguards such as contracts that require providers to protect your data at least as well as Malaysian law does. You consent to these transfers by using Psst Pages.</p>
+      <p>If you're in the EU or UK, your data is sent to Malaysia and the countries above. Where the law requires, we rely on the European Commission's standard contractual clauses (or the UK equivalent), which our providers offer.</p>
+    </section>
+
+    <section id="en-keep">
+      <h2><span>9</span>How long we keep it</h2>
+      <div class="tw"><table>
+        <tr><th>Data</th><th>How long</th></tr>
+        <tr><td data-label="Data">Pages, photos and answers</td><td data-label="How long">Until the page expires (48 hours on Free, 1 year on Plus), then up to 30 more days before permanent deletion. Forever pages are kept until you ask us to delete them, or until Psst Pages closes.</td></tr>
+        <tr><td data-label="Data">Drafts</td><td data-label="How long">Deleted after 60 days without changes</td></tr>
+        <tr><td data-label="Data">Your account and contacts</td><td data-label="How long">Until you remove them or ask us to delete your account. We delete within 30 days of your request.</td></tr>
+        <tr><td data-label="Data">Reports and safety records</td><td data-label="How long">12 months after the matter is closed. Records of banned accounts are kept for as long as the ban needs to be enforced, up to 3 years.</td></tr>
+        <tr><td data-label="Data">Payment records</td><td data-label="How long">7 years, as Malaysian tax law requires</td></tr>
+        <tr><td data-label="Data">Technical logs</td><td data-label="How long">A short period set by our hosting providers, usually days to weeks</td></tr>
+      </table></div>
+      <p>We may keep data longer if the law requires it, or while an investigation or legal claim is open.</p>
+    </section>
+
+    <section id="en-device">
+      <h2><span>10</span>Storage on your device</h2>
+      <p>We don't use advertising or tracking cookies. To work, the site saves a few things in your browser's storage, on your own device:</p>
+      <ul>
+        <li>your <b>draft page</b>, so your work isn't lost;</li>
+        <li>the <b>contacts</b> you typed, so you don't have to type them again;</li>
+        <li>which page you're working on;</li>
+        <li>your <b>sign-in session</b>, which our sign-in provider Supabase stores so you stay signed in.</li>
+      </ul>
+      <p>You can delete these at any time by clearing your browser's site data. Anyone else who uses the same device and browser may be able to see your draft and contacts.</p>
+    </section>
+
+    <section id="en-security">
+      <h2><span>11</span>How we protect it</h2>
+      <ul>
+        <li>All connections are encrypted with HTTPS.</li>
+        <li>Database rules mean each sender can reach only their own pages. Recipients can't read the database at all, only the single page they have the link to.</li>
+        <li>Your name and contacts are released only by the server, and only after a yes, as described above.</li>
+        <li>Reporters' IP addresses are stored only in hashed form. Card details stay with Stripe.</li>
+        <li>Only the people who run Psst Pages can reach the admin tools, and only for running and safety work.</li>
+      </ul>
+      <p>No system is perfectly secure. If a breach is likely to cause significant harm, or is of significant scale, we'll notify Malaysia's Personal Data Protection Commissioner within 72 hours. We'll notify affected users within 7 days after that, as Malaysian law requires, and meet any other notice rules that apply to you.</p>
+    </section>
+
+    <section id="en-rights">
+      <h2><span>12</span>Your rights and choices</h2>
+      <p>You can ask us to:</p>
+      <ul>
+        <li><b>see</b> the personal data we hold about you, and get a copy;</li>
+        <li><b>correct</b> data that's wrong or out of date;</li>
+        <li><b>delete</b> your pages, contacts or whole account;</li>
+        <li><b>move</b> your data: we'll give you a copy in a common, machine-readable format;</li>
+        <li><b>withdraw consent</b> or <b>limit</b> how we use your data. For example, untick "Let them reach me" or remove your contacts at any time;</li>
+        <li><b>object</b> to processing based on our legitimate interests, where the GDPR applies to you;</li>
+        <li><b>stop direct marketing</b>. We don't send marketing, and if we ever do, it will be opt-in.</li>
+      </ul>
+      <p>Email <span class="fill">[support email]</span> from your account's email address so we can confirm it's you. We'll reply within 21 days, and we don't charge for requests. If we can't do what you ask, for example because the law requires us to keep something, we'll explain why.</p>
+      <p>If you're unhappy with how we've handled your data, please tell us first. You can also complain to Malaysia's Personal Data Protection Commissioner (Jabatan Perlindungan Data Peribadi, <a href="https://www.pdp.gov.my" rel="noopener">pdp.gov.my</a>) or, if you're in the EU or UK, to your local data protection authority.</p>
+    </section>
+
+    <section id="en-changes">
+      <h2><span>13</span>Changes to this notice</h2>
+      <p>We'll update this notice when our practices or the law change, and the date at the top always shows the latest version. If a change matters, we'll tell you on the site, or by email if you've bought a plan, before it takes effect.</p>
+    </section>
+
+    <section id="en-contact">
+      <h2><span>14</span>Contact and complaints</h2>
+      <p>Email <span class="fill">[support email]</span>, or write to <span class="fill">[business address]</span>. We aim to reply within 3 working days.</p>
+    </section>
+  </main>
+
+</div>
+
+<div class="page" data-lang="ms" lang="ms">
+  <aside class="toc">
+    <nav aria-label="Kandungan">
+      <details class="tocd" open><summary><b>Kandungan</b></summary>
+      <ol>
+        <li><a href="#ms-who">1. Siapa yang bertanggungjawab</a></li>
+        <li><a href="#ms-collect">2. Data yang kami kumpul</a></li>
+        <li><a href="#ms-why">3. Tujuan kami menggunakannya</a></li>
+        <li><a href="#ms-required">4. Data yang wajib diberikan</a></li>
+        <li><a href="#ms-recipients">5. Jika anda menerima halaman</a></li>
+        <li><a href="#ms-sensitive">6. Data sensitif dan bawah 18 tahun</a></li>
+        <li><a href="#ms-share">7. Pihak yang menerima data</a></li>
+        <li><a href="#ms-transfer">8. Data yang dihantar ke luar Malaysia</a></li>
+        <li><a href="#ms-keep">9. Tempoh simpanan</a></li>
+        <li><a href="#ms-device">10. Storan pada peranti anda</a></li>
+        <li><a href="#ms-security">11. Cara kami melindunginya</a></li>
+        <li><a href="#ms-rights">12. Hak dan pilihan anda</a></li>
+        <li><a href="#ms-changes">13. Perubahan pada notis ini</a></li>
+        <li><a href="#ms-contact">14. Hubungi kami dan aduan</a></li>
+      </ol>
+      </details>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="short" role="note">
+      <h2>Ringkasannya</h2>
+      <p>Ringkasan ini tidak menggantikan notis penuh di bawah, tetapi inilah intipatinya.</p>
+      <ul>
+        <li><b>Kami mengumpul sangat sedikit data:</b> e-mel anda, halaman yang anda buat, jawapan yang anda terima dan, hanya jika anda menambahnya, maklumat hubungan anda.</li>
+        <li><b>Penerima tidak memerlukan akaun.</b> Kami tidak bertanya nama mereka.</li>
+        <li><b>Kami tidak sesekali menjual data anda</b>, memaparkan iklan atau menjejaki anda di internet.</li>
+        <li><b>Maklumat hubungan anda hanya dipaparkan jika anda memilihnya</b>, dan hanya selepas penerima menjawab ya.</li>
+        <li><b>Halaman dipadam selepas tamat tempoh</b>, dan anda boleh meminta kami memadam semuanya lebih awal.</li>
+        <li><b>Anda boleh melihat, membetulkan, memuat turun atau memadam data anda</b> pada bila-bila masa dengan menghantar e-mel kepada kami.</li>
+      </ul>
+    </div>
+
+    <p class="lede">Notis ini menerangkan cara Psst Pages mengendalikan data peribadi. Notis ini mematuhi Akta Perlindungan Data Peribadi 2010 (APDP) Malaysia, serta undang-undang perlindungan data seperti GDPR EU dan UK jika undang-undang itu terpakai kepada anda. Notis ini dikeluarkan dalam bahasa Melayu dan bahasa Inggeris seperti yang dikehendaki oleh APDP. Jika terdapat percanggahan antara kedua-dua versi, versi bahasa Inggeris akan terpakai.</p>
+
+    <section id="ms-who">
+      <h2><span>1</span>Siapa yang bertanggungjawab</h2>
+      <p>Psst Pages dikendalikan oleh <span class="fill">[nama anda atau nama perniagaan berdaftar]</span>, nombor pendaftaran SSM <span class="fill">[nombor SSM]</span>, Malaysia. Kami menentukan cara dan tujuan data peribadi anda digunakan, dan oleh itu kami ialah "pengawal data".</p>
+      <p>Untuk sebarang soalan atau permintaan berkaitan privasi, hantarkan e-mel kepada <span class="fill">[e-mel sokongan]</span>. <span class="fill">[nama orang yang mengendalikan privasi]</span> mengendalikan hal-hal privasi.</p>
+    </section>
+
+    <section id="ms-collect">
+      <h2><span>2</span>Data yang kami kumpul</h2>
+      <div class="tw"><table>
+        <tr><th>Data</th><th>Milik siapa</th><th>Sumber</th></tr>
+        <tr><td data-label="Data"><b>Alamat e-mel</b> dan rekod log masuk (bila anda log masuk)</td><td data-label="Milik siapa">Pengirim</td><td data-label="Sumber">Anda, semasa log masuk untuk berkongsi halaman</td></tr>
+        <tr><td data-label="Data"><b>Halaman anda:</b> perkataan, reka bentuk, foto yang dimuat naik, nama yang anda gunakan dan sebarang petunjuk</td><td data-label="Milik siapa">Pengirim, dan sesiapa yang ditulis oleh pengirim</td><td data-label="Sumber">Anda, melalui editor</td></tr>
+        <tr><td data-label="Data"><b>Maklumat hubungan anda</b> (hanya jika anda menambahnya): nombor WhatsApp dan nama pengguna Instagram, TikTok, Telegram, Snapchat, X atau Facebook anda</td><td data-label="Milik siapa">Pengirim</td><td data-label="Sumber">Anda, melalui editor atau langkah berkongsi</td></tr>
+        <tr><td data-label="Data"><b>Jawapan</b> (ya atau tidak) dan masa jawapan diberikan</td><td data-label="Milik siapa">Penerima</td><td data-label="Sumber">Penerima, dengan menekan butang</td></tr>
+        <tr><td data-label="Data"><b>Laporan</b>: sebab yang diberikan, dan versi alamat IP pelapor yang telah dicincang (di-hash) supaya tidak boleh ditukar kembali kepada alamat asal</td><td data-label="Milik siapa">Sesiapa yang melaporkan halaman</td><td data-label="Sumber">Orang yang membuat laporan</td></tr>
+        <tr><td data-label="Data"><b>Rekod keselamatan</b>: sebab halaman ditahan atau dibuang, dan sama ada akaun disekat</td><td data-label="Milik siapa">Pengirim</td><td data-label="Sumber">Semakan automatik dan penyemak kami</td></tr>
+        <tr><td data-label="Data"><b>Rekod pembayaran</b> (apabila pelan berbayar dibuka): jumlah, pelan, tarikh, rujukan pembayaran Stripe, dan butiran bil yang dihantar oleh Stripe kepada kami, seperti e-mel dan negara anda</td><td data-label="Milik siapa">Pembeli</td><td data-label="Sumber">Stripe, pembekal pembayaran kami. <b>Kami tidak sesekali menerima nombor kad penuh anda.</b></td></tr>
+        <tr><td data-label="Data"><b>Data teknikal</b>: alamat IP, jenis pelayar dan peranti, serta masa setiap permintaan</td><td data-label="Milik siapa">Semua pelawat</td><td data-label="Sumber">Pelayar anda secara automatik, direkodkan untuk tempoh singkat oleh pembekal pengehosan kami</td></tr>
+      </table></div>
+      <p>Kami tidak menggunakan alat analitik atau penjejak pengiklanan, dan kami tidak membeli data tentang anda daripada sesiapa.</p>
+    </section>
+
+    <section id="ms-why">
+      <h2><span>3</span>Tujuan kami menggunakannya</h2>
+      <div class="tw"><table>
+        <tr><th>Tujuan</th><th>Data yang digunakan</th><th>Asas undang-undang (GDPR)</th></tr>
+        <tr><td data-label="Tujuan">Membolehkan anda log masuk dan mengaitkan halaman dengan akaun anda</td><td data-label="Data yang digunakan">E-mel, rekod log masuk</td><td data-label="Asas undang-undang (GDPR)">Untuk menyediakan perkhidmatan yang anda minta (kontrak)</td></tr>
+        <tr><td data-label="Tujuan">Menyimpan halaman anda dan memaparkannya kepada orang yang mempunyai pautan</td><td data-label="Data yang digunakan">Halaman, foto</td><td data-label="Asas undang-undang (GDPR)">Kontrak</td></tr>
+        <tr><td data-label="Tujuan">Memaparkan nama dan maklumat hubungan anda selepas jawapan ya, jika anda memilihnya</td><td data-label="Data yang digunakan">Nama pada halaman, maklumat hubungan</td><td data-label="Asas undang-undang (GDPR)">Persetujuan anda, yang boleh ditarik balik pada bila-bila masa</td></tr>
+        <tr><td data-label="Tujuan">Merekodkan jawapan dan memaparkannya kepada pengirim (serta menghantar e-mel kepada pengirim pelan berbayar)</td><td data-label="Data yang digunakan">Jawapan, masa, e-mel</td><td data-label="Asas undang-undang (GDPR)">Kontrak</td></tr>
+        <tr><td data-label="Tujuan">Menjaga keselamatan semua orang: semakan automatik, semakan manusia ke atas halaman yang ditahan atau dilaporkan, menyekat penyalah guna dan mencegah penyalahgunaan laporan</td><td data-label="Data yang digunakan">Halaman, laporan, IP yang dicincang, rekod keselamatan, e-mel</td><td data-label="Asas undang-undang (GDPR)">Kepentingan sah kami dan semua orang terhadap perkhidmatan yang selamat</td></tr>
+        <tr><td data-label="Tujuan">Menerima bayaran, memberi bayaran balik dan menyimpan rekod cukai</td><td data-label="Data yang digunakan">Rekod pembayaran, e-mel</td><td data-label="Asas undang-undang (GDPR)">Kontrak dan kewajipan undang-undang</td></tr>
+        <tr><td data-label="Tujuan">Menjawab mesej dan permintaan anda</td><td data-label="Data yang digunakan">Apa sahaja yang anda hantar kepada kami</td><td data-label="Asas undang-undang (GDPR)">Kontrak atau kepentingan sah</td></tr>
+        <tr><td data-label="Tujuan">Menjawab permintaan sah daripada polis, mahkamah atau pengawal selia, dan melindungi orang daripada bahaya serius</td><td data-label="Data yang digunakan">Data yang diperlukan untuk permintaan tersebut</td><td data-label="Asas undang-undang (GDPR)">Kewajipan undang-undang, atau kepentingan penting atau sah</td></tr>
+        <tr><td data-label="Tujuan">Memastikan perkhidmatan terus berjalan dan membaiki masalah</td><td data-label="Data yang digunakan">Data teknikal</td><td data-label="Asas undang-undang (GDPR)">Kepentingan sah</td></tr>
+      </table></div>
+      <p>Kami <b>tidak sesekali</b> akan menjual data anda, menggunakan halaman anda untuk pengiklanan, memaparkannya kepada umum atau menggunakannya untuk melatih model AI tanpa bertanya kepada anda terlebih dahulu.</p>
+      <p>Jika anda berada di Malaysia, kami memproses data anda dengan persetujuan anda, yang anda berikan dengan menggunakan Psst Pages selepas diberikan notis ini. Kami juga bergantung pada alasan lain yang dibenarkan oleh APDP, seperti melaksanakan kontrak kami dengan anda dan mematuhi undang-undang.</p>
+    </section>
+
+    <section id="ms-required">
+      <h2><span>4</span>Data yang wajib diberikan</h2>
+      <ul>
+        <li><b>Untuk berkongsi halaman</b>, anda wajib memberikan alamat e-mel. Tanpanya kami tidak dapat mengesahkan anda, jadi anda tidak boleh berkongsi. Anda masih boleh menggunakan editor dan pratonton tanpa e-mel.</li>
+        <li><b>Kandungan halaman</b> terpulang kepada anda. Jangan masukkan butiran peribadi orang lain.</li>
+        <li><b>Maklumat hubungan adalah pilihan.</b> Jika anda tidak menambahnya, penerima tidak akan melihat butang untuk menghubungi anda.</li>
+        <li><b>Untuk membeli pelan</b>, anda wajib memberikan butiran pembayaran kepada Stripe.</li>
+      </ul>
+    </section>
+
+    <section id="ms-recipients">
+      <h2><span>5</span>Jika anda menerima halaman</h2>
+      <ul>
+        <li>Anda tidak memerlukan akaun, dan kami tidak bertanya siapa anda.</li>
+        <li>Kami menyimpan jawapan anda dan masa anda menjawab, dan memaparkan jawapan itu kepada pengirim.</li>
+        <li>Jika pengirim menulis tentang anda atau menggunakan foto anda, pengirim bertanggungjawab ke atas kandungan itu di bawah <a href="terms.html#rules">Terma</a> kami. Jika anda mahu kandungan itu diturunkan, tekan <b>"Report this page"</b>, yang menjadikan halaman itu luar talian serta-merta, atau hantarkan e-mel kepada kami.</li>
+        <li>Jika anda melaporkan halaman, kami menyimpan sebabnya dan versi alamat IP anda yang telah dicincang, supaya butang laporan tidak disalahgunakan. Kami tidak sesekali memberitahu pengirim siapa yang melaporkan mereka.</li>
+      </ul>
+    </section>
+
+    <section id="ms-sensitive">
+      <h2><span>6</span>Data sensitif dan bawah 18 tahun</h2>
+      <p>Kami tidak meminta data peribadi sensitif, seperti maklumat kesihatan, agama atau politik, atau maklumat tentang jenayah. Jangan masukkan maklumat ini dalam halaman anda. Jika anda tetap memilih untuk memasukkannya, kami hanya menggunakannya untuk menghantar dan menyemak keselamatan halaman yang anda minta kami hantar.</p>
+      <p>Psst Pages hanya untuk mereka yang berumur 18 tahun ke atas. Kami tidak mengumpul data daripada sesiapa di bawah 18 tahun dengan sengaja. Jika kami mendapati sesuatu halaman melibatkan seseorang di bawah 18 tahun, kami akan menurunkannya dan memadam data berkaitan, kecuali jika kami perlu menyimpannya untuk melaporkan jenayah.</p>
+    </section>
+
+    <section id="ms-share">
+      <h2><span>7</span>Pihak yang menerima data</h2>
+      <h3>Orang yang anda hantarkan halaman</h3>
+      <p>Mereka melihat halaman anda. Mereka hanya melihat nama anda jika anda menandatanganinya, atau memilih untuk mendedahkannya dan mereka menjawab ya. Mereka hanya melihat maklumat hubungan anda jika anda menambahnya dan mereka menjawab ya.</p>
+      <h3>Pembekal perkhidmatan yang bekerja untuk kami</h3>
+      <p>Pembekal ini memproses data hanya mengikut arahan kami, di bawah kontrak yang mewajibkan mereka melindunginya.</p>
+      <div class="tw"><table>
+        <tr><th>Pembekal</th><th>Peranan</th><th>Lokasi</th></tr>
+        <tr><td data-label="Pembekal">Supabase</td><td data-label="Peranan">Pangkalan data, storan foto, log masuk dan kod pelayan kami</td><td data-label="Lokasi">Singapura</td></tr>
+        <tr><td data-label="Pembekal">GitHub (Microsoft)</td><td data-label="Peranan">Mengehoskan fail laman web</td><td data-label="Lokasi">Rangkaian seluruh dunia</td></tr>
+        <tr><td data-label="Pembekal">Stripe</td><td data-label="Peranan">Pembayaran dan bayaran balik</td><td data-label="Lokasi">Amerika Syarikat dan negara lain</td></tr>
+        <tr><td data-label="Pembekal">Resend</td><td data-label="Peranan">E-mel log masuk dan e-mel "mereka telah menjawab"</td><td data-label="Lokasi">Amerika Syarikat</td></tr>
+        <tr><td data-label="Pembekal">OpenAI</td><td data-label="Peranan">Semakan automatik ke atas teks halaman. Kami hanya menghantar teks halaman, tidak sesekali e-mel atau butiran akaun anda.</td><td data-label="Lokasi">Amerika Syarikat</td></tr>
+        <tr><td data-label="Pembekal">Google Fonts dan jsDelivr</td><td data-label="Peranan">Menghantar fon dan kod ke pelayar anda. Mereka menerima alamat IP anda apabila pelayar anda memuatkannya.</td><td data-label="Lokasi">Rangkaian seluruh dunia</td></tr>
+      </table></div>
+      <h3>Pihak berkuasa dan permintaan undang-undang</h3>
+      <p>Kami berkongsi data dengan polis, mahkamah, Suruhanjaya Komunikasi dan Multimedia Malaysia (SKMM) atau pihak berkuasa lain apabila dikehendaki oleh undang-undang. Kami juga berkongsi data apabila kami percaya dengan jujur bahawa ia perlu untuk mencegah kematian atau bahaya serius, terutamanya kepada kanak-kanak. Jika selamat dan dibenarkan oleh undang-undang, kami akan memberitahu anda.</p>
+      <h3>Jika perniagaan bertukar milik</h3>
+      <p>Jika Psst Pages dijual atau digabungkan, data anda mungkin berpindah kepada pemilik baharu. Pemilik baharu mesti terus mematuhi notis ini, atau memberitahu anda sebelum sebarang perubahan.</p>
+    </section>
+
+    <section id="ms-transfer">
+      <h2><span>8</span>Data yang dihantar ke luar Malaysia</h2>
+      <p>Pembekal kami menyimpan atau memproses data di luar Malaysia, terutamanya di Singapura dan Amerika Syarikat. Kami hanya membuat pemindahan ini mengikut cara yang dibenarkan oleh seksyen 129 APDP: ke tempat yang mempunyai perlindungan setara, atau dengan perlindungan seperti kontrak yang mewajibkan pembekal melindungi data anda sekurang-kurangnya setara dengan undang-undang Malaysia. Anda bersetuju dengan pemindahan ini dengan menggunakan Psst Pages.</p>
+      <p>Jika anda berada di EU atau UK, data anda dihantar ke Malaysia dan negara-negara di atas. Jika dikehendaki oleh undang-undang, kami bergantung pada klausa kontrak standard Suruhanjaya Eropah (atau yang setara di UK) yang ditawarkan oleh pembekal kami.</p>
+    </section>
+
+    <section id="ms-keep">
+      <h2><span>9</span>Tempoh simpanan</h2>
+      <div class="tw"><table>
+        <tr><th>Data</th><th>Tempoh</th></tr>
+        <tr><td data-label="Data">Halaman, foto dan jawapan</td><td data-label="Tempoh">Sehingga halaman tamat tempoh (48 jam bagi Free, 1 tahun bagi Plus), kemudian sehingga 30 hari lagi sebelum dipadam secara kekal. Halaman Forever disimpan sehingga anda meminta kami memadamnya, atau sehingga Psst Pages ditutup.</td></tr>
+        <tr><td data-label="Data">Draf</td><td data-label="Tempoh">Dipadam selepas 60 hari tanpa sebarang perubahan</td></tr>
+        <tr><td data-label="Data">Akaun dan maklumat hubungan anda</td><td data-label="Tempoh">Sehingga anda membuangnya atau meminta kami memadam akaun anda. Kami memadamnya dalam tempoh 30 hari selepas permintaan anda.</td></tr>
+        <tr><td data-label="Data">Laporan dan rekod keselamatan</td><td data-label="Tempoh">12 bulan selepas perkara itu selesai. Rekod akaun yang disekat disimpan selagi sekatan perlu dikuatkuasakan, sehingga 3 tahun.</td></tr>
+        <tr><td data-label="Data">Rekod pembayaran</td><td data-label="Tempoh">7 tahun, seperti yang dikehendaki oleh undang-undang cukai Malaysia</td></tr>
+        <tr><td data-label="Data">Log teknikal</td><td data-label="Tempoh">Tempoh singkat yang ditetapkan oleh pembekal pengehosan kami, biasanya beberapa hari hingga beberapa minggu</td></tr>
+      </table></div>
+      <p>Kami mungkin menyimpan data lebih lama jika dikehendaki oleh undang-undang, atau semasa siasatan atau tuntutan undang-undang masih berjalan.</p>
+    </section>
+
+    <section id="ms-device">
+      <h2><span>10</span>Storan pada peranti anda</h2>
+      <p>Kami tidak menggunakan kuki pengiklanan atau penjejakan. Supaya laman ini berfungsi, beberapa perkara disimpan dalam storan pelayar pada peranti anda sendiri:</p>
+      <ul>
+        <li><b>draf halaman</b> anda, supaya kerja anda tidak hilang;</li>
+        <li><b>maklumat hubungan</b> yang anda taip, supaya anda tidak perlu menaipnya semula;</li>
+        <li>halaman yang sedang anda usahakan;</li>
+        <li><b>sesi log masuk</b> anda, yang disimpan oleh pembekal log masuk kami, Supabase, supaya anda kekal log masuk.</li>
+      </ul>
+      <p>Anda boleh memadam semua ini pada bila-bila masa dengan mengosongkan data laman dalam pelayar anda. Orang lain yang menggunakan peranti dan pelayar yang sama mungkin dapat melihat draf dan maklumat hubungan anda.</p>
+    </section>
+
+    <section id="ms-security">
+      <h2><span>11</span>Cara kami melindunginya</h2>
+      <ul>
+        <li>Semua sambungan disulitkan dengan HTTPS.</li>
+        <li>Peraturan pangkalan data memastikan setiap pengirim hanya boleh mencapai halaman mereka sendiri. Penerima tidak boleh membaca pangkalan data langsung, hanya satu halaman yang pautannya ada pada mereka.</li>
+        <li>Nama dan maklumat hubungan anda hanya dikeluarkan oleh pelayan, dan hanya selepas jawapan ya, seperti yang diterangkan di atas.</li>
+        <li>Alamat IP pelapor hanya disimpan dalam bentuk yang telah dicincang. Butiran kad kekal pada Stripe.</li>
+        <li>Hanya mereka yang mengendalikan Psst Pages boleh mencapai alat pentadbiran, dan hanya untuk tujuan operasi dan keselamatan.</li>
+      </ul>
+      <p>Tiada sistem yang selamat sepenuhnya. Jika berlaku pelanggaran data yang mungkin menyebabkan bahaya ketara, atau yang berskala ketara, kami akan memaklumkan Pesuruhjaya Perlindungan Data Peribadi Malaysia dalam tempoh 72 jam. Kami akan memaklumkan pengguna yang terjejas dalam tempoh 7 hari selepas itu, seperti yang dikehendaki oleh undang-undang Malaysia, dan mematuhi peraturan notis lain yang terpakai kepada anda.</p>
+    </section>
+
+    <section id="ms-rights">
+      <h2><span>12</span>Hak dan pilihan anda</h2>
+      <p>Anda boleh meminta kami untuk:</p>
+      <ul>
+        <li><b>melihat</b> data peribadi yang kami simpan tentang anda, dan mendapatkan salinannya;</li>
+        <li><b>membetulkan</b> data yang salah atau tidak terkini;</li>
+        <li><b>memadam</b> halaman, maklumat hubungan atau keseluruhan akaun anda;</li>
+        <li><b>memindahkan</b> data anda: kami akan memberikan salinan dalam format biasa yang boleh dibaca oleh mesin;</li>
+        <li><b>menarik balik persetujuan</b> atau <b>mengehadkan</b> cara kami menggunakan data anda. Contohnya, nyahtanda "Let them reach me" atau buang maklumat hubungan anda pada bila-bila masa;</li>
+        <li><b>membantah</b> pemprosesan berdasarkan kepentingan sah kami, jika GDPR terpakai kepada anda;</li>
+        <li><b>menghentikan pemasaran langsung</b>. Kami tidak menghantar bahan pemasaran, dan jika kami melakukannya pada masa hadapan, ia hanya dengan persetujuan anda.</li>
+      </ul>
+      <p>Hantarkan e-mel kepada <span class="fill">[e-mel sokongan]</span> daripada alamat e-mel akaun anda supaya kami dapat mengesahkan identiti anda. Kami akan menjawab dalam tempoh 21 hari, dan kami tidak mengenakan sebarang bayaran. Jika kami tidak dapat memenuhi permintaan anda, contohnya kerana undang-undang mewajibkan kami menyimpan sesuatu, kami akan menerangkan sebabnya.</p>
+      <p>Jika anda tidak berpuas hati dengan cara kami mengendalikan data anda, sila beritahu kami dahulu. Anda juga boleh membuat aduan kepada Pesuruhjaya Perlindungan Data Peribadi Malaysia (Jabatan Perlindungan Data Peribadi, <a href="https://www.pdp.gov.my" rel="noopener">pdp.gov.my</a>) atau, jika anda berada di EU atau UK, kepada pihak berkuasa perlindungan data tempatan anda.</p>
+    </section>
+
+    <section id="ms-changes">
+      <h2><span>13</span>Perubahan pada notis ini</h2>
+      <p>Kami akan mengemas kini notis ini apabila amalan kami atau undang-undang berubah, dan tarikh di bahagian atas sentiasa menunjukkan versi terkini. Jika sesuatu perubahan itu penting, kami akan memberitahu anda di laman web, atau melalui e-mel jika anda telah membeli pelan, sebelum perubahan itu berkuat kuasa.</p>
+    </section>
+
+    <section id="ms-contact">
+      <h2><span>14</span>Hubungi kami dan aduan</h2>
+      <p>Hantarkan e-mel kepada <span class="fill">[e-mel sokongan]</span>, atau tulis kepada <span class="fill">[alamat perniagaan]</span>. Kami berusaha untuk menjawab dalam tempoh 3 hari bekerja.</p>
+    </section>
+  </main>
+
+</div>
+
+<footer>
+  <span>psst. · Made in Malaysia</span>
+  <span><a href="./">Home</a> · <a href="terms.html">Terms</a> · <a href="terms.html#received">Report a page</a></span>
+</footer>
+<script>
+(function(){
+  var KEY='psst-lang';
+  function setLang(l,save){
+    document.body.className='l-'+l;
+    document.documentElement.lang=l;
+    document.title=l==='ms'?'Notis Privasi · Psst Pages':'Privacy Notice · Psst Pages';
+    document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l?'true':'false')});
+    if(save)try{localStorage.setItem(KEY,l)}catch(e){}
+  }
+  var q=new URLSearchParams(location.search).get('lang'),h=location.hash.slice(1,3),saved=null;
+  try{saved=localStorage.getItem(KEY)}catch(e){}
+  var nav=(navigator.language||'').toLowerCase();
+  setLang(q==='ms'||q==='en'?q:(h==='ms'||h==='en')?h:saved||(nav.indexOf('ms')===0?'ms':'en'),false);
+  document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set,true)})});
+  /* contents list: open beside the text on wide screens, folded away on phones and tablets */
+  var m=matchMedia('(min-width:1000px)');
+  function f(){document.querySelectorAll('.tocd').forEach(function(d){d.open=m.matches})}
+  f();m.addEventListener('change',f);
+  document.querySelectorAll('.toc a').forEach(function(a){a.addEventListener('click',function(){if(!m.matches)a.closest('details').open=false})});
+})();
+</script>
+</body>
+</html>

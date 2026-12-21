@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terms of Use · Psst Pages</title>
+<meta name="description" content="The rules for making, sending and receiving Psst Pages, written to be read.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<!--
+  BEFORE LAUNCH, fill in every highlighted [ ... ] item (search this file for class="fill"):
+  - your name or registered business name, and SSM registration number
+  - a support email address (and a phone number or business address)
+  Malaysian online-trade rules require these to be shown on the site.
+-->
+<style>
+:root{--rasp:#d7264f;--ink:#1d1020;--paper:#fff8f6;--blush:#ffe3e8;--sun:#ffd23f;--mute:#6f5a66;--line:#f0d7dd}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--rasp);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:10px max(clamp(16px,4vw,40px),env(safe-area-inset-left));background:var(--rasp);color:#fff}
+.logo{font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:26px;text-decoration:none;color:#fff}
+.logo b{color:var(--sun)}
+.cta{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--sun);color:var(--ink);font-weight:700;text-decoration:none}
+header{background:var(--rasp);color:#fff;padding:clamp(32px,6vw,64px) clamp(16px,4vw,40px) clamp(40px,6vw,72px)}
+header .in{max-width:1100px;margin:0 auto}
+header h1{font-size:clamp(40px,7vw,72px)}
+header p{margin:14px 0 0;color:#ffe9ee;max-width:42em;font-size:clamp(16px,2vw,19px)}
+.meta{display:inline-block;margin-top:18px;background:rgba(255,255,255,.16);padding:6px 14px;border-radius:99px;font-weight:600;font-size:14px}
+.page{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 80px;display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+@media(min-width:1000px){.page{grid-template-columns:250px minmax(0,1fr)}}
+.toc{position:relative}
+.toc nav{all:unset;display:block;position:sticky;top:84px;margin-top:40px;font-size:14.5px}
+.toc summary{list-style:none;cursor:default}.toc summary::-webkit-details-marker{display:none}
+.toc b{display:block;font:700 13px Figtree,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.toc a{display:block;padding:5px 10px;border-radius:8px;color:var(--ink);text-decoration:none}
+.toc a:hover{background:var(--blush)}
+@media(max-width:999px){.toc nav{position:static;margin-top:28px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px}.toc summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:32px}.toc summary b{margin:0}.toc summary::after{content:"Show";font-weight:700;font-size:14px;color:var(--rasp)}.toc details[open] summary::after{content:"Hide"}.toc details[open] ol{margin-top:10px}.toc ol{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
+main{max-width:760px}
+.short{margin-top:-28px;background:#fff;border:2px solid var(--ink);border-radius:24px;padding:24px clamp(18px,3vw,30px);box-shadow:6px 6px 0 var(--sun)}
+@media(max-width:999px){.short{margin-top:28px}}
+.short h2{font-size:26px;margin-bottom:6px}
+.short p{margin:0 0 10px;color:var(--mute)}
+.short ul{margin:0;padding-left:20px;display:grid;gap:6px}
+section{padding-top:40px}
+section h2{font-size:clamp(24px,3.4vw,30px);display:flex;gap:12px;align-items:baseline}
+section h2 span{font-size:.62em;color:#fff;background:var(--rasp);border-radius:99px;min-width:1.9em;height:1.9em;display:inline-grid;place-items:center;flex:none;transform:translateY(-.1em)}
+section h3{font-size:19px;margin:22px 0 6px}
+section p,section li{color:#33232c}
+section ul,section ol{padding-left:22px}
+section li{margin:5px 0}
+.note{background:var(--blush);border-radius:16px;padding:14px 18px;margin:16px 0;font-size:16px}
+.note b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15.5px;background:#fff;border-radius:16px;overflow:hidden;border:2px solid var(--line)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#fff5f7;font-weight:700}
+tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto}
+.fill{background:var(--sun);color:var(--ink);border-radius:6px;padding:0 6px;font-weight:700}
+footer{background:var(--ink);color:#e9dfe4;padding:28px clamp(16px,4vw,40px) max(28px,env(safe-area-inset-bottom));font-size:14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer a{color:#fff}
+@media(max-width:400px){body{font-size:16px}.cta{padding:0 14px}}
+@media(min-width:1800px){body>nav,body>header,body>.page,body>footer{zoom:1.25}html{scroll-padding-top:105px}}
+@media(min-width:2400px){body>nav,body>header,body>.page,body>footer{zoom:1.6}html{scroll-padding-top:135px}}
+@media(min-width:3200px){body>nav,body>header,body>.page,body>footer{zoom:2.1}html{scroll-padding-top:176px}}
+@media print{nav,.toc,footer{display:none}header{background:none;color:var(--ink);padding:0}header p,.meta{color:var(--ink);background:none;padding:0}.page{display:block}.short{box-shadow:none}a{color:var(--ink)}}
+@media(max-width:560px){table,tbody,tr,td{display:block;width:100%}table tr:first-child{display:none}tr{padding:10px 14px;border-bottom:1px solid var(--line)}tr:last-child{border-bottom:0}td{border:0;padding:3px 0}td::before{content:attr(data-label);display:block;font:700 11.5px Figtree,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}}
+</style>
+</head>
+<body>
+<nav aria-label="Site">
+  <a class="logo" href="./" aria-label="Psst Pages home">psst<b>.</b></a>
+  <a class="cta" href="./#make">Make a page</a>
+</nav>
+
+<header>
+  <div class="in">
+    <h1>Terms of Use</h1>
+    <p>The rules for making, sending and receiving Psst Pages. We've tried to write them so you'll actually read them. If anything here is unclear, ask us.</p>
+    <span class="meta">Last updated 21 December 2026</span>
+  </div>
+</header>
+
+<div class="page">
+  <aside class="toc">
+    <nav aria-label="Contents">
+      <details id="tocd" open><summary><b>Contents</b></summary>
+      <ol>
+        <li><a href="#who">1. Who we are</a></li>
+        <li><a href="#agree">2. Agreeing to these terms</a></li>
+        <li><a href="#service">3. What Psst Pages is</a></li>
+        <li><a href="#account">4. Your account</a></li>
+        <li><a href="#rules">5. The rules for pages</a></li>
+        <li><a href="#anonymity">6. Anonymity and your identity</a></li>
+        <li><a href="#contacts">7. Sharing your contacts</a></li>
+        <li><a href="#received">8. If you received a page</a></li>
+        <li><a href="#report">9. Safety checks, reports and removal</a></li>
+        <li><a href="#content">10. Your content</a></li>
+        <li><a href="#plans">11. Plans, prices and payment</a></li>
+        <li><a href="#refunds">12. Refunds and cancelling</a></li>
+        <li><a href="#lifetime">13. How long pages last</a></li>
+        <li><a href="#availability">14. Changes to the service</a></li>
+        <li><a href="#liability">15. Our responsibility to you</a></li>
+        <li><a href="#ending">16. Suspending or closing accounts</a></li>
+        <li><a href="#changes">17. Changes to these terms</a></li>
+        <li><a href="#law">18. Law and disputes</a></li>
+        <li><a href="#your-data">19. Your data</a></li>
+        <li><a href="#contact">20. Contact us</a></li>
+      </ol>
+      </details>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="short" role="note">
+      <h2>The short version</h2>
+      <p>This doesn't replace the full terms below, but it's the heart of them.</p>
+      <ul>
+        <li><b>You must be 18 or older</b>, and so must the person you send a page to.</li>
+        <li><b>Be kind.</b> No threats, harassment, sexual content, hate or scams, and no one else's personal details.</li>
+        <li><b>A no is a no.</b> If someone says no or reports your page, don't send them more.</li>
+        <li><b>You're anonymous to them, not to us.</b> We know which account made every page, and we'll act on misuse.</li>
+        <li><b>Your contacts are only shown if you choose</b>, and only after they say yes.</li>
+        <li><b>Paid plans are one-time payments.</b> Changed your mind? You get a full refund within 14 days.</li>
+      </ul>
+    </div>
+
+    <section id="who">
+      <h2><span>1</span>Who we are</h2>
+      <p>Psst Pages ("Psst", "we", "us") is run by <span class="fill">[your name or registered business name]</span>, registered in Malaysia under SSM registration number <span class="fill">[SSM number]</span>.</p>
+      <p>You can reach us at <span class="fill">[support email]</span>. Our phone number or business address is <span class="fill">[phone number or business address]</span>.</p>
+    </section>
+
+    <section id="agree">
+      <h2><span>2</span>Agreeing to these terms</h2>
+      <p>These terms are a contract between you and us. You agree to them when you:</p>
+      <ul>
+        <li>sign in,</li>
+        <li>share a page, or</li>
+        <li>buy a plan.</li>
+      </ul>
+      <p>You can play with the editor and preview pages without agreeing to anything. If you don't agree, please don't share pages.</p>
+      <p>To share a page, <b>you must be at least 18</b> and able to make a binding contract where you live. You also confirm that <b>the person you're sending it to is at least 18</b>. Psst Pages isn't for anyone under 18, including school proms and school crushes.</p>
+    </section>
+
+    <section id="service">
+      <h2><span>3</span>What Psst Pages is</h2>
+      <p>Psst Pages lets you design a short, animated page for one person. You choose how it's signed:</p>
+      <ul>
+        <li>with your name,</li>
+        <li>anonymously, or</li>
+        <li>with hints so they can guess who you are.</li>
+      </ul>
+      <p>You send them the link yourself. They read your page and answer yes or no. If you chose to, your name (and, if you added them, your contacts) appears only after a yes.</p>
+      <p>We don't send pages for you. You decide who gets the link and how they get it.</p>
+    </section>
+
+    <section id="account">
+      <h2><span>4</span>Your account</h2>
+      <ul>
+        <li>You sign in with a one-time link or code sent to your email. Use an email address that's yours, and keep access to it secure, because anyone who can read your email can use your account.</li>
+        <li>One account per person, and only for you. Don't make accounts for other people, and don't make new accounts to get around a ban.</li>
+        <li>Your email is never shown to the people you send pages to.</li>
+        <li>Tell us straight away if you think someone else has used your account.</li>
+      </ul>
+    </section>
+
+    <section id="rules">
+      <h2><span>5</span>The rules for pages</h2>
+      <p>Psst Pages is for kind words, asked bravely: a crush, a date, an apology, a thank-you, a "will you…?". Your page must not include, and you must not use Psst Pages for, any of the following.</p>
+      <h3>Harm and harassment</h3>
+      <ul>
+        <li>Threats, intimidation, bullying, stalking or anything meant to scare, shame or humiliate someone.</li>
+        <li>Pages sent to someone who has said no, reported you, blocked you or asked you to stop. <b>A no is a no.</b> Don't send them another page, from this account or any other.</li>
+        <li>Encouraging self-harm, suicide or violence.</li>
+        <li>Hate or abuse aimed at anyone because of their race, ethnicity, religion, nationality, sex, gender, sexual orientation, disability or similar.</li>
+      </ul>
+      <h3>Sexual content and minors</h3>
+      <ul>
+        <li>Nudity, sexual content or sexual propositions.</li>
+        <li>Anything involving anyone under 18. We report suspected child sexual abuse material to the authorities.</li>
+      </ul>
+      <h3>Privacy and honesty</h3>
+      <ul>
+        <li><b>Other people's personal details</b> in your page, such as their phone number, address, IC or passport number, workplace or school, or private information about them. To share how to reach <em>you</em>, use the contacts option in <a href="#contacts">section 7</a> instead of typing details into the page.</li>
+        <li>Photos of other people without their permission, and never intimate images of anyone.</li>
+        <li>Pretending to be someone else, or writing hints designed to make the recipient believe the page came from a real person who didn't send it.</li>
+        <li>Pranks meant to trick someone into confessing feelings, or to embarrass them in front of others.</li>
+      </ul>
+      <h3>Misuse of the service</h3>
+      <ul>
+        <li>Spam, advertising, scams, phishing, fundraising, chain messages or links to malware.</li>
+        <li>Anything illegal where you or the recipient are, including content that breaks Malaysia's Communications and Multimedia Act 1998 or Online Safety Act 2025.</li>
+        <li>Copying other people's work (pictures, logos, song lyrics) unless you have the right to use it.</li>
+        <li>Trying to break, overload, scrape, reverse-engineer or get around the security, limits or safety checks of Psst Pages, or to find out who sent someone else's page.</li>
+      </ul>
+      <div class="note"><b>If you're unsure,</b> ask yourself: would I be comfortable if this person showed my page to a friend, knowing it was from me? If not, don't send it.</div>
+    </section>
+
+    <section id="anonymity">
+      <h2><span>6</span>Anonymity and your identity</h2>
+      <p><b>Anonymous to them, never to us.</b> If you send a page anonymously or as "guess who", we don't show the recipient your name, email or account. Your name appears only if you chose "reveal my name" and they answered yes.</p>
+      <p>We always know which account made each page. We will never tell a recipient who you are, but we may share your account details with:</p>
+      <ul>
+        <li><b>the police, a court or a regulator</b>, when the law requires us to, or when we receive a valid legal request;</li>
+        <li><b>the authorities</b>, when we honestly believe this is needed to prevent death, serious injury or serious harm to someone, especially a child;</li>
+        <li><b>our lawyers</b>, to protect ourselves or others from a serious breach of these terms.</li>
+      </ul>
+      <p>Anonymity is also never perfect. The recipient may recognise your writing style, your photos or your hints. Don't put anything in a page that you'd be devastated to have linked to you.</p>
+    </section>
+
+    <section id="contacts">
+      <h2><span>7</span>Sharing your contacts</h2>
+      <p>You can choose to let the recipient reach you after they say yes, through your WhatsApp number or your Instagram, TikTok, Telegram, Snapchat, X or Facebook username.</p>
+      <ul>
+        <li><b>It's off by default.</b> It only works if you tick "Let them reach me after a yes".</li>
+        <li><b>It only works when your name is shown</b>: on a signed page, or on a page where you chose to reveal your name.</li>
+        <li><b>The recipient only sees your contacts after they answer yes.</b> They never see them before answering or after answering no.</li>
+        <li>Only add details that are <b>yours</b>, are correct, and that you're happy to give this person.</li>
+        <li>Once the recipient has seen your contacts, we can't take them back. They could save them or pass them on.</li>
+        <li>Conversations that happen on WhatsApp or other apps are not part of Psst Pages. Those apps' own rules apply there, and we can't moderate or recover those messages.</li>
+        <li>We keep your contacts on your account, not inside any page. You can change or remove them at any time, which affects your pages from then on.</li>
+      </ul>
+    </section>
+
+    <section id="received">
+      <h2><span>8</span>If you received a page</h2>
+      <p>You don't need an account to open a page, and you don't agree to these terms just by reading one. Here's what to know:</p>
+      <ul>
+        <li><b>You can answer once.</b> Your answer is saved and shown to the sender. If they're on a paid plan, they may be emailed about it.</li>
+        <li><b>We don't tell the sender who you are.</b> We don't ask for your name, and we only store your answer and when you gave it.</li>
+        <li><b>If something feels wrong, tap "Report this page".</b> The page goes offline straight away while we check it.</li>
+        <li>If someone keeps sending you pages after you said no, report each page and tell us at <span class="fill">[support email]</span>. If you feel unsafe, contact the police.</li>
+        <li>If you're under 18, please close the page and tell an adult you trust. Pages must never be sent to people under 18.</li>
+      </ul>
+    </section>
+
+    <section id="report">
+      <h2><span>9</span>Safety checks, reports and removal</h2>
+      <ul>
+        <li><b>Before a page goes live</b>, we check it automatically for threats, abuse and personal details such as phone numbers, emails, ID numbers and addresses. This may include sending the page's text, but never your email, to an automated moderation service. Pages that trip a check are held for a person on our team to review before the link works.</li>
+        <li><b>Editing a live page</b> takes it offline until it's checked again.</li>
+        <li><b>Reported pages</b> go offline straight away while we review them, usually within 24 hours.</li>
+        <li>We may <b>remove any page</b>, or <b>suspend or close any account</b>, that breaks these terms or the law, or that we reasonably believe puts someone at risk. Where it's safe and lawful to tell you why, we will.</li>
+        <li>If you think we got it wrong, email <span class="fill">[support email]</span> within 30 days with your page link and we'll look again.</li>
+        <li>We cooperate with the Malaysian Communications and Multimedia Commission (MCMC), the police and other authorities when the law requires it.</li>
+      </ul>
+      <p>Our checks can't catch everything, and they're not a promise that every page is safe. Please report anything that worries you.</p>
+    </section>
+
+    <section id="content">
+      <h2><span>10</span>Your content</h2>
+      <ul>
+        <li><b>You own what you make.</b> Your words, photos and designs stay yours.</li>
+        <li>So that we can run the service, you give us a worldwide, non-exclusive, royalty-free permission to store, copy, resize, display and deliver your page. This covers delivering it to the people who have the link, and the safety checks and reviews described above. The permission ends when your page is deleted, apart from copies we must keep by law, or to deal with a report or dispute.</li>
+        <li>We will <b>never</b> use your pages in our advertising, show them publicly, sell them, or use them to train AI models without asking you first.</li>
+        <li>You're responsible for what you put in your pages. Only use photos and other material you have the right to use.</li>
+        <li>Templates, stickers, fonts, animations and the Psst Pages design belong to us or our licensors. You may use them in your pages, but not take them for other uses.</li>
+      </ul>
+    </section>
+
+    <section id="plans">
+      <h2><span>11</span>Plans, prices and payment</h2>
+      <div class="tw"><table>
+        <tr><th>Plan</th><th>Price</th><th>What you get</th></tr>
+        <tr><td data-label="Plan"><b>Free</b></td><td data-label="Price">$0</td><td data-label="What you get">Every editing tool, up to 3 scenes, no photos, a small Psst watermark. The link works for 48 hours.</td></tr>
+        <tr><td data-label="Plan"><b>Plus</b></td><td data-label="Price">US$3.99, one-time</td><td data-label="What you get">Up to 8 scenes, your photos, no watermark, an email when they answer. The link works for 1 year.</td></tr>
+        <tr><td data-label="Plan"><b>Forever</b></td><td data-label="Price">US$9.99, one-time</td><td data-label="What you get">Everything in Plus, your own link name, and a link with no expiry date (see <a href="#lifetime">section 13</a>).</td></tr>
+      </table></div>
+      <ul>
+        <li><b>Each paid plan is for one page</b> and is paid once. There are no subscriptions and no automatic renewals.</li>
+        <li>Prices are in US dollars. Your bank may convert the amount and charge its own fees. Any taxes we must collect are shown before you pay.</li>
+        <li>Payments are handled by <b>Stripe</b>. We never see or store your full card number.</li>
+        <li>We may change prices for future purchases. A price change never affects a plan you've already bought.</li>
+        <li>Paid plans may not be open yet. Until they are, the site will say so, and only the Free plan can be used.</li>
+      </ul>
+    </section>
+
+    <section id="refunds">
+      <h2><span>12</span>Refunds and cancelling</h2>
+      <ul>
+        <li><b>14-day refund, no questions asked.</b> If you change your mind within 14 days of paying, ask for a refund using the cancel option we provide on the site or in your receipt, or by emailing <span class="fill">[support email]</span>. We'll refund the full amount to the card you paid with, normally within 14 days. Your page then goes back to the Free plan limits, or goes offline if it no longer fits them.</li>
+        <li><b>After 14 days</b>, we'll still refund you if your page stopped working because of a fault on our side that we couldn't fix, or if we removed your page when it didn't break these terms.</li>
+        <li>We don't refund pages removed because they broke these terms.</li>
+        <li>Nothing here limits any refund or cancellation right you have by law where you live. For example, consumers in the EU and UK have a legal right to withdraw within 14 days, and in Malaysia the Consumer Protection Act 1999 applies.</li>
+      </ul>
+    </section>
+
+    <section id="lifetime">
+      <h2><span>13</span>How long pages last</h2>
+      <ul>
+        <li><b>Free</b> links stop working 48 hours after you share them. <b>Plus</b> links stop working 1 year after you share them.</li>
+        <li><b>Forever</b> means the page has no expiry date and stays up for as long as Psst Pages runs. If we ever have to close Psst Pages, we'll give Forever owners at least 60 days' notice by email, and a way to download their page.</li>
+        <li>Expired pages, and drafts you haven't touched for 60 days, may be permanently deleted 30 days after they expire or go stale.</li>
+        <li>To delete a page or your whole account sooner, email <span class="fill">[support email]</span> from your account's email address. We'll delete it within 30 days, apart from anything we must keep by law or to deal with an open report.</li>
+      </ul>
+    </section>
+
+    <section id="availability">
+      <h2><span>14</span>Changes to the service</h2>
+      <p>Psst Pages is new, and we're still improving it. We aim to keep it running smoothly but can't promise it will always be available, fast or error-free. Sometimes we'll need to pause it for maintenance or fixes.</p>
+      <p>We may add, change or remove features. If a change takes away something important that you paid for, we'll tell you first and offer a fair fix or a refund.</p>
+    </section>
+
+    <section id="liability">
+      <h2><span>15</span>Our responsibility to you</h2>
+      <ul>
+        <li>We provide Psst Pages with reasonable care and skill. Apart from that, and from any guarantee the law gives you, the service is provided "as is".</li>
+        <li><b>We don't control what people write or how people respond.</b> We're not responsible for a recipient's answer or reaction, for what senders write, or for what happens between people outside Psst Pages.</li>
+        <li>We're not responsible for losses we couldn't reasonably have foreseen, or for problems caused by things outside our reasonable control, such as outages at our hosting or payment providers.</li>
+        <li>If we are responsible for a loss, our total liability to you is limited to the greater of the amount you paid us in the 12 months before the claim, or US$50.</li>
+        <li><b>Nothing in these terms limits liability that the law doesn't allow us to limit.</b> This includes liability for death or personal injury caused by our negligence, for fraud, and your rights under the Consumer Protection Act 1999 and other consumer laws that apply to you.</li>
+        <li>If you break these terms or the law through Psst Pages and someone makes a claim against us because of it, you're responsible for the reasonable losses and costs that result.</li>
+      </ul>
+    </section>
+
+    <section id="ending">
+      <h2><span>16</span>Suspending or closing accounts</h2>
+      <p>You can stop using Psst Pages at any time. To delete your account, see <a href="#lifetime">section 13</a>.</p>
+      <p>We may suspend or close your account, and take down your pages, if:</p>
+      <ul>
+        <li>you seriously or repeatedly break these terms,</li>
+        <li>the law requires us to, or</li>
+        <li>keeping your account would put others at risk.</li>
+      </ul>
+      <p>Sections 6, 10, 15 and 18 continue to apply after your account is closed.</p>
+    </section>
+
+    <section id="changes">
+      <h2><span>17</span>Changes to these terms</h2>
+      <p>We may update these terms as Psst Pages grows or the law changes, and the date at the top will always show the latest version. If a change matters, we'll tell you on the site, and by email if you've bought a plan, at least 14 days before it takes effect.</p>
+      <p>If you don't agree with the new terms, you can stop using Psst Pages before they start. If the change affects a plan you've paid for, you can also ask for a refund.</p>
+    </section>
+
+    <section id="law">
+      <h2><span>18</span>Law and disputes</h2>
+      <ul>
+        <li>These terms are governed by the laws of Malaysia.</li>
+        <li>If something goes wrong, please contact us first at <span class="fill">[support email]</span>. Most problems can be sorted out quickly.</li>
+        <li>If you're a consumer in Malaysia, you can also bring a claim to the Tribunal for Consumer Claims Malaysia (Tribunal Tuntutan Pengguna Malaysia). Otherwise, disputes go to the courts of Malaysia.</li>
+        <li>If you live outside Malaysia, you keep the protection of the mandatory consumer laws of your country, and you can bring a claim in your local courts where your law allows it.</li>
+        <li>If a court decides part of these terms can't be enforced, the rest still applies.</li>
+      </ul>
+    </section>
+
+    <section id="your-data">
+      <h2><span>19</span>Your data</h2>
+      <p>We collect only what Psst Pages needs to work. Our <a href="privacy.html">Privacy Notice</a>, in English and Bahasa Melayu, sets out the details. In summary:</p>
+      <div class="tw"><table>
+        <tr><th>What</th><th>Why</th></tr>
+        <tr><td data-label="What">Your email address</td><td data-label="Why">To sign you in, link your pages to you and, on paid plans, tell you when someone answers.</td></tr>
+        <tr><td data-label="What">Your pages and photos</td><td data-label="Why">To show your page to the people who have the link, and to check it for safety.</td></tr>
+        <tr><td data-label="What">Your contacts (only if you add them)</td><td data-label="Why">To show the recipient after a yes, as described in <a href="#contacts">section 7</a>.</td></tr>
+        <tr><td data-label="What">The recipient's answer and when they gave it</td><td data-label="Why">To show you the result. We don't collect the recipient's name.</td></tr>
+        <tr><td data-label="What">Reports, with a scrambled (hashed) version of the reporter's IP address</td><td data-label="Why">To review reports and stop people abusing the report button.</td></tr>
+        <tr><td data-label="What">Payment records (handled by Stripe)</td><td data-label="Why">To process payments, give refunds and keep the records the law requires. We never see your full card number.</td></tr>
+      </table></div>
+      <ul>
+        <li>We use trusted providers to run Psst Pages: Supabase (database, storage and sign-in, hosted in Singapore), Stripe (payments), GitHub (website hosting), an email provider for sign-in and answer emails, and an automated moderation service. They process data only on our instructions.</li>
+        <li><b>We don't sell your data, and we don't show ads.</b></li>
+        <li>Under Malaysia's Personal Data Protection Act 2010, and laws such as the EU and UK GDPR where they apply, you can ask to see, correct, move or delete your data. Email <span class="fill">[support email]</span>.</li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2><span>20</span>Contact us</h2>
+      <p>Questions, refund requests, appeals or anything else: <span class="fill">[support email]</span>. We aim to reply within 3 working days.</p>
+      <p>To report a page you received, use the "Report this page" button on the page itself. That's the fastest way to take it offline.</p>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <span>psst. · Made in Malaysia</span>
+  <span><a href="./">Home</a> · <a href="privacy.html">Privacy</a> · <a href="#report">Report a page</a></span>
+</footer>
+<script>
+/* contents list: open beside the text on wide screens, folded away on phones and tablets */
+(function(){var d=document.getElementById('tocd'),m=matchMedia('(min-width:1000px)');function f(){d.open=m.matches}f();m.addEventListener('change',f);document.querySelectorAll('.toc a').forEach(function(a){a.addEventListener('click',function(){if(!m.matches)d.open=false})})})();
+</script>
+</body>
+</html>
