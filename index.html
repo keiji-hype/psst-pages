@@ -334,6 +334,7 @@ nav .nl+.navmine{margin-left:4px}
 .mempty{text-align:center;padding:30px 10px;display:grid;gap:12px;justify-items:center;color:var(--mute)}
 .mempty b{color:var(--ink);font-size:18px}
 @media(max-width:560px){.mine{align-items:flex-end;padding:0}.mbox{border-radius:24px 24px 0 0;max-height:94svh;padding:16px 14px max(16px,env(safe-area-inset-bottom))}.mhead{top:-16px}}
+#pb select{width:100%;min-height:44px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
 /* sender contacts */
 .reach{width:100%;margin-top:14px}.reach small{display:block;font:700 13px Figtree,system-ui,sans-serif;opacity:.85;margin-bottom:8px}
 .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -1578,7 +1579,7 @@ cv.addEventListener('pointerdown',ev=>{
  if(n){const id=n.dataset.id;if(sel!==id){sel=id;tab='edit';renderCanvas();renderPanel()}
   if(adv){const e=selEl();ev.preventDefault();drag={mode:'move',e,sx:ev.clientX,sy:ev.clientY,o:{...e},k};cv.setPointerCapture(ev.pointerId)}
   return}
- if(sel!==null){sel=null;renderCanvas();renderPanel()}else if(tab!=='scene'){tab='scene';renderPanel()}
+ if(sel!==null){sel=null;renderCanvas();renderPanel();keepEditorInView()}else if(tab!=='scene'){tab='scene';renderPanel()}
 });
 cv.addEventListener('pointermove',ev=>{
  if(!drag)return;const {e,o,k}=drag,dx=(ev.clientX-drag.sx)/k,dy=(ev.clientY-drag.sy)/k;
@@ -1588,8 +1589,18 @@ cv.addEventListener('pointermove',ev=>{
  else if(drag.mode==='rot'){const r=drag.rect,cx=r.left+(e.x+e.w/2)*k,cy=r.top+(e.y+e.h/2)*k;let a=Math.atan2(ev.clientY-cy,ev.clientX-cx)*180/Math.PI+90;a=((a+540)%360)-180;for(const s of[-180,-90,0,90,180])if(Math.abs(a-s)<5)a=s;e.r=Math.round(a)}
  applyBox(e);
 });
-function endDrag(){if(!drag)return;drag=null;if(stage){stage.querySelectorAll('.guide').forEach(g=>g.style.display='none')}commit();renderStrip();renderPanel()}
+function endDrag(ev){if(!drag)return;
+ /* a tap (not a real drag) shouldn't nudge the item */
+ if(ev&&drag.mode==='move'&&ev.clientX!=null&&Math.hypot(ev.clientX-drag.sx,ev.clientY-drag.sy)<=5){drag.e.x=drag.o.x;drag.e.y=drag.o.y;applyBox(drag.e)}
+ drag=null;if(stage){stage.querySelectorAll('.guide').forEach(g=>g.style.display='none')}commit();renderStrip();renderPanel()}
 cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+let tapAt=null,stackHinted=false;
+const idsAt=(x,y)=>[...new Set(document.elementsFromPoint(x,y).map(n=>n.closest&&n.closest('#cv .el')).filter(Boolean).map(n=>n.dataset.id))];
+cv.addEventListener('pointerdown',ev=>{const n=ev.target.closest('.el');tapAt=n&&!ev.target.closest('.hd')?{x:ev.clientX,y:ev.clientY,was:sel,id:n.dataset.id}:null},true);
+cv.addEventListener('pointerup',ev=>{const t=tapAt;tapAt=null;if(!t||Math.hypot(ev.clientX-t.x,ev.clientY-t.y)>5)return;
+ const ids=idsAt(ev.clientX,ev.clientY);if(ids.length<2)return;
+ if(t.was===t.id){const i=ids.indexOf(sel),next=ids[(i+1)%ids.length];if(next&&next!==sel){sel=next;tab='edit';renderCanvas();renderPanel();toast('Selected: '+elLabel(selEl()))}}
+ else if(!stackHinted){stackHinted=true;toast('Things overlap here. Tap again to pick the one underneath.')}});
 cv.addEventListener('dblclick',ev=>{const n=ev.target.closest('.el');if(n){const t=$('pb').querySelector('textarea[data-k=text]');if(t){t.focus();t.select()}}});
 addEventListener('keydown',ev=>{
  const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
@@ -1601,10 +1612,18 @@ addEventListener('keydown',ev=>{
 });
 
 /* element actions */
-function delEl(){const sc=curScene(),e=selEl();if(!e)return;if(e.role==='q'){toast('The question text can be restyled but not deleted.');return}sc.els=sc.els.filter(x=>x!==e);sel=null;commit();renderAll()}
+/* when the settings panel gets shorter (e.g. after deleting), don't leave the screen looking past the editor */
+function keepEditorInView(){const c=$('cv').getBoundingClientRect(),t=$('tabs').getBoundingClientRect(),vis=r=>r.bottom>80&&r.top<innerHeight-80;
+ if(vis(c)||vis(t))return;const target=(innerWidth<700?c.top:Math.min(c.top,t.top))+scrollY-90;window.scrollTo({top:Math.max(0,target),behavior:'auto'})}
+function delEl(){const sc=curScene(),e=selEl();if(!e)return;if(e.role==='q'){toast('Your question can\u2019t be deleted, but you can change or restyle it.');return}sc.els=sc.els.filter(x=>x!==e);sel=null;commit();renderAll();keepEditorInView();toast('Deleted. Press Undo if that was a mistake.')}
 function dupEl(){const sc=curScene(),e=selEl();if(!e||e.role==='q')return;const c=JSON.parse(JSON.stringify(e));c.id=uid();c.x+=16;c.y+=16;sc.els.push(c);sel=c.id;commit();renderAll()}
 function layer(dir){const sc=curScene(),e=selEl();if(!e)return;const i=sc.els.indexOf(e),j=dir==='up'?Math.min(sc.els.length-1,i+1):dir==='down'?Math.max(0,i-1):dir==='top'?sc.els.length-1:0;sc.els.splice(i,1);sc.els.splice(j,0,e);commit();renderAll()}
-function addEl(o){const sc=curScene();const e=Object.assign({id:uid(),r:0,o:1,anim:'pop'},o);sc.els.push(e);sel=e.id;tab='edit';commit();renderAll()}
+/* find a free spot for something new, so it doesn't land on top of existing words or photos */
+function freeY(w,h,x,prefY){const sc=curScene(),isAsk=cur===D.scenes.length,maxY=Math.max(24,(isAsk?430:560)-h);
+ const boxes=sc.els.filter(e=>e.type!=='shape').map(e=>[e.x,e.y,e.w,e.h]);let best=prefY,bestS=Infinity;
+ for(let y=24;y<=maxY;y+=8){let ov=0;for(const [bx,by,bw,bh] of boxes){ov+=Math.max(0,Math.min(x+w,bx+bw)-Math.max(x,bx))*Math.max(0,Math.min(y+h,by+bh)-Math.max(y,by))}
+  const sc2=ov*1000+Math.abs(y-prefY);if(sc2<bestS){bestS=sc2;best=y}}return best}
+function addEl(o){const sc=curScene();if(o.type!=='shape'&&o.w&&o.h)o.y=freeY(o.w,o.h,o.x,o.y);const e=Object.assign({id:uid(),r:0,o:1,anim:'pop'},o);sc.els.push(e);sel=e.id;tab='edit';commit();renderAll()}
 function readImage(file){return new Promise((res,rej)=>{if(!file||!/^image\//.test(file.type))return rej(new Error('Please choose an image file.'));const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=1080,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const id=uid();D.media[id]=c.toDataURL('image/jpeg',.85);res('m:'+id)};im.onerror=()=>rej(new Error('That image could not be read.'));im.src=fr.result};fr.onerror=()=>rej(fr.error);fr.readAsDataURL(file)})}
 
 /* ======================= PANEL ======================= */
@@ -1621,8 +1640,12 @@ function bgPanel(){const b=curScene().bg;
  if(b.t==='img')h+=`<div class="grp"><label class="fileb">${b.src?'Change photo':'Upload a photo'}<input type="file" accept="image/*" data-file="bg"></label></div>${slider('bg','blur','Blur',0,24,1,bgBlur(b),v=>+v?v+'':'Off')}${slider('bg','dim','Darken',0,.7,.05,b.dim||0,v=>Math.round(v*100)+'%')}<p class="hint">Blur and darken make your words easier to read on top of a photo.</p>`;
  h+=`<div class="row"><button class="chip" data-do="bgAll">Use this background on every scene</button></div>`;
  return h}
+function elLabel(e){if(e.type==='text')return e.role==='q'?'Your question':'\u201c'+((e.text||'Text').replace(/\s+/g,' ').slice(0,26))+((e.text||'').length>26?'\u2026':'')+'\u201d';
+ if(e.type==='img')return'Photo';if(e.type==='sticker')return'Sticker: '+e.kind;return'Shape'}
+function pickerHTML(cur){const els=curScene().els;if(els.length<2&&cur)return'';
+ return`<div class="grp"><label for="pickSel">${cur?'Selected':'Pick something on this scene'}</label><select id="pickSel">${cur?'':'<option value="">Choose\u2026</option>'}${els.slice().reverse().map(x=>`<option value="${x.id}"${cur&&x.id===cur.id?' selected':''}>${esc(elLabel(x))}</option>`).join('')}</select></div>`}
 function elPanel(e){
- let h='';
+ let h=pickerHTML(e);
  if(e.type==='text'){
   h+=`<div class="grp"><label for="txa">${e.role==='q'?'Your question':'Text'}<span>${(e.text||'').length}/220</span></label><textarea id="txa" rows="3" maxlength="220" data-t="el" data-k="text">${esc(e.text)}</textarea></div>`;
   h+=`<div class="grp"><div class="lb">Font</div>${chips('el','font',FONTS.map(([f,l])=>[f,l,`font-family:'${f}',sans-serif`]),e.font,'f')}</div>`;
@@ -1647,7 +1670,7 @@ function elPanel(e){
  h+=`<div class="grp"><div class="lb">Entrance animation</div>${chips('el','anim',ANIMS,e.anim)}</div>`;
  h+=slider('el','o','Transparency',.1,1,.05,e.o,v=>Math.round(v*100)+'%');
  if(adv){h+=`<div class="two">${slider('el','r','Rotate',-180,180,1,e.r||0,v=>v+'°')}<div class="grp"><div class="lb">Layer</div><div class="row"><button class="chip" data-do="up">Forward</button><button class="chip" data-do="down">Back</button></div></div></div>`;
-  h+=`<div class="row"><button class="chip" data-do="dup"${e.role==='q'?' disabled':''}>Duplicate</button><button class="chip danger" data-do="del"${e.role==='q'?' disabled':''}>Delete</button></div>`}
+  h+=e.role==='q'?`<p class="hint">This is your question, so it can\u2019t be deleted. You can change its words and style, move it, or make it smaller.</p>`:`<div class="row"><button class="chip" data-do="dup">Duplicate</button><button class="chip danger" data-do="del">Delete</button></div>`}
  else h+=`<p class="hint">Want to move, resize or rotate this? Switch to <b>Advanced</b> at the top.</p>`;
  return h}
 function renderPanel(){
@@ -1655,7 +1678,7 @@ function renderPanel(){
  if(!tabs.some(t=>t[0]===tab))tab='edit';
  $('tabs').innerHTML=tabs.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${l}</button>`).join('');
  const isAsk=cur===D.scenes.length;let h='';
- if(tab==='edit'){const e=selEl();h=e?elPanel(e):`<p class="hint">Tap any word, photo or sticker on the page to style it.${adv?' Or add something new from the Add tab.':''}</p>`+bgPanel()}
+ if(tab==='edit'){const e=selEl();h=e?elPanel(e):`<p class="hint">Tap any word, photo or sticker on the page to style it. If things overlap, tap again to pick the one underneath.${adv?' Or add something new from the Add tab.':''}</p>`+pickerHTML(null)+bgPanel()}
  else if(tab==='add'){
   h=`<div class="grp"><div class="lb">Text</div><div class="row"><button class="chip" data-add="head" style="font-family:Fredoka;font-weight:700">Heading</button><button class="chip" data-add="body">Body text</button><button class="chip" data-add="hand" style="font-family:Caveat;font-size:19px">Handwritten</button><button class="chip" data-add="label">Label</button></div></div>`;
   h+=`<div class="grp"><div class="lb">Photo</div><label class="fileb">Upload a photo<input type="file" accept="image/*" data-file="new"></label></div>`;
@@ -1692,6 +1715,7 @@ $('pb').addEventListener('input',ev=>{const x=ev.target;if(!x.dataset.k||x.type=
  if(x.tagName==='TEXTAREA'){const l=x.previousElementSibling&&x.previousElementSibling.querySelector('span');if(l)l.textContent=x.value.length+'/220'}
  renderCanvas()});
 $('pb').addEventListener('change',ev=>{const x=ev.target;
+ if(x.id==='pickSel'){if(x.value){sel=x.value;tab='edit';renderCanvas();renderPanel()}return}
  if(x.dataset.file){const f=x.files&&x.files[0];readImage(f).then(src=>{if(x.dataset.file==='el'){const e=selEl();if(e)e.src=src}else if(x.dataset.file==='bg'){const bb=curScene().bg;bb.src=src;bb.t='img';if(bb.blur==null)bb.blur=8}else{addEl({type:'img',src,x:60,y:140,w:240,h:280,zoom:1,radius:20,frame:''});return}commit();renderAll()}).catch(err=>toast(err.message));return}
  if(x.dataset.k){commit();renderStrip()}});
 $('pb').addEventListener('click',ev=>{
