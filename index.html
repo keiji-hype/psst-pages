@@ -361,6 +361,7 @@ nav .nl+.navmine{margin-left:4px}
 .agree{font-weight:500;font-size:14px;line-height:1.45;margin-top:14px}.agree a{color:var(--rasp);font-weight:700}
 @media(max-width:520px){.cfields{grid-template-columns:minmax(0,1fr)}}
 /* ===== every screen: phones, foldables, tablets, laptops, desktops, TVs ===== */
+@media(min-width:861px) and (min-height:501px){.hstage .phone{transform:none;width:min(300px,calc((100svh - 190px)*300/539));margin-bottom:36px}#top{padding-bottom:0}.hero{align-items:center}}
 nav{padding-left:max(clamp(16px,4vw,40px),env(safe-area-inset-left));padding-right:max(clamp(16px,4vw,40px),env(safe-area-inset-right))}
 footer{padding-bottom:max(20px,env(safe-area-inset-bottom))}
 @media(hover:none){.cta:hover{transform:none;box-shadow:none}.nl a:hover{background:none}}
@@ -1375,7 +1376,7 @@ function makeEls(layout,c,th){
  if(layout==='sticker')return[{id:uid(),type:'sticker',kind:c.kind||'heart',x:115,y:110,w:130,h:130,r:-6,o:1,anim:'pop',color:th.acc},T({x:28,y:270,w:304,h:180,text:txt,size:30,color:ink,anim:'rise'})];
  if(layout==='letter')return[{id:uid(),type:'shape',kind:'rect',x:28,y:110,w:304,h:380,r:-2,o:1,anim:'rise',color:'#fffdf7',radius:18},T({x:54,y:140,w:252,h:320,r:-2,text:txt,font:'Caveat',size:31,color:'#3a2a2a',bold:false,align:'left',anim:'fade'})];
  if(layout==='photo')return[{id:uid(),type:'img',src:c.src||'',x:40,y:80,w:280,h:300,r:0,o:1,anim:'pop',zoom:1,radius:26,frame:''},T({x:28,y:400,w:304,h:120,text:txt,size:26,color:ink})];
- if(layout==='polaroid')return[{id:uid(),type:'shape',kind:'rect',x:52,y:90,w:256,h:320,r:-4,o:1,anim:'pop',color:'#ffffff',radius:6},{id:uid(),type:'img',src:c.src||'',x:68,y:106,w:224,h:224,r:-4,o:1,anim:'pop',zoom:1,radius:2,frame:''},T({x:62,y:340,w:236,h:56,r:-4,text:txt,font:'Caveat',size:28,color:'#2b2118',bold:false,anim:'fade'})];
+ if(layout==='polaroid')return[{id:uid(),type:'shape',kind:'rect',x:52,y:90,w:256,h:320,r:-4,o:1,anim:'pop',color:'#ffffff',radius:6},{id:uid(),type:'img',src:c.src||'',x:68,y:106,w:224,h:224,r:-4,o:1,anim:'pop',zoom:1,radius:2,frame:''},T({x:60,y:334,w:240,h:70,r:-4,text:txt,font:'Caveat',size:28,color:'#2b2118',bold:false,anim:'fade'})];
  return[];
 }
 function makeScene(layout,c,th){return{id:uid(),layout,bg:{t:'solid',c:th.bg,c2:th.acc,a:160,p:'dots',src:'',dim:0},els:makeEls(layout,c,th)}}
@@ -1406,7 +1407,7 @@ function elInner(doc,e,edit){
   const body=esc(e.text||(edit?'Tap to write':'')).replace(/\n/g,'<br>');
   return`<div class="tx" style="${st}">${e.pill?`<span style="background:${e.pill};border-radius:14px;padding:6px 14px;-webkit-box-decoration-break:clone;box-decoration-break:clone">${body}</span>`:body}</div>`}
  if(e.type==='img'){const s=srcOf(doc,e.src),fr=e.frame?`border:8px solid ${e.frame};`:'';
-  return s?`<div class="im" style="border-radius:${e.radius}px;${fr}"><img src="${s}" alt="" draggable="false" style="transform:scale(${e.zoom||1})"></div>`:(edit?`<div class="im" style="border-radius:${e.radius}px;${fr}color:#fff"><div class="ph">Tap, then add a photo</div></div>`:`<div class="im" style="border-radius:${e.radius}px;${fr}display:grid;place-items:center;background:rgba(215,38,79,.12)"><svg viewBox="0 0 100 100" style="width:34%;height:34%;color:#d7264f">${STK.heart}</svg></div>`)}
+  return s?`<div class="im" style="border-radius:${e.radius}px;${fr}"><img src="${s}" alt="" draggable="false" style="transform:scale(${e.zoom||1})"></div>`:(edit?`<div class="im" style="border-radius:${e.radius}px;${fr}background:rgba(215,38,79,.12);color:#b81d43"><div class="ph">Tap, then add a photo</div></div>`:`<div class="im" style="border-radius:${e.radius}px;${fr}display:grid;place-items:center;background:rgba(215,38,79,.12)"><svg viewBox="0 0 100 100" style="width:34%;height:34%;color:#d7264f">${STK.heart}</svg></div>`)}
  if(e.type==='sticker')return`<svg viewBox="0 0 100 100" style="color:${e.color}" aria-hidden="true">${STK[e.kind]||''}</svg>`;
  if(e.type==='shape'){const rad=e.kind==='circle'?'50%':(e.kind==='line'?'99px':(e.radius||0)+'px');return`<div class="sh" style="background:${e.color};border-radius:${rad}"></div>`}
  return''}
@@ -1418,6 +1419,12 @@ function elHTML(doc,e,i,o){
  const sel=o.edit&&o.sel===e.id;
  return`<div class="el${sel?' sel':''}" data-id="${e.id}" style="${box};${rot}">${inner}${sel&&o.adv?'<div class="hd se" data-h="se" aria-hidden="true"></div><div class="hd rot" data-h="rot" aria-hidden="true"></div>':''}</div>`}
 function sceneHTML(doc,sc,o={}){let d=0;return sc.els.map((e,i)=>{const h=elHTML(doc,e,i,{...o,delay:d});if(o.play&&e.anim!=='none')d+=.28;return h}).join('')}
+/* shrink any text that's too long for its box, so it never spills out (same in editor and player) */
+function fitTexts(root){if(!root)return;root.querySelectorAll('.el .tx').forEach(tx=>{const el=tx.closest('.el');if(!el)return;const lim=el.clientHeight;if(!lim)return;
+ const base=parseFloat(tx.dataset.fs||tx.style.fontSize)||24;tx.dataset.fs=base;tx.style.fontSize=base+'px';let fs=base;const min=Math.max(8,base*.4);
+ while(tx.scrollHeight>lim+1&&fs>min){fs=Math.max(min,fs-Math.max(.5,fs*.05));tx.style.fontSize=fs+'px'}})}
+if(document.fonts)document.fonts.ready.then(()=>document.querySelectorAll('.stage').forEach(fitTexts));
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>document.querySelectorAll('.stage').forEach(fitTexts));
 /* fit a 360x640 stage into a host element */
 function mountStage(host){host.innerHTML='<div class="stage"></div>';const st=host.firstChild;const fit=()=>{const k=Math.min(host.clientWidth/W,host.clientHeight/H)||1;st.style.transform=`translate(${(host.clientWidth-W*k)/2}px,${(host.clientHeight-H*k)/2}px) scale(${k})`;st.dataset.k=k};fit();const ro=new ResizeObserver(fit);ro.observe(host);return st}
 
@@ -1483,7 +1490,7 @@ function Player(host,getDoc,opts={}){
   }else{const sc=d.scenes[cur];
    html=`<div style="position:absolute;inset:0;${bgCSS(d,sc.bg)}"></div>${sceneHTML(d,sc,{play:true})}${btn(d,cur===d.scenes.length-1?'And so…':'Next','next')}`;
   }
-  st.innerHTML=html+foot(d);
+  st.innerHTML=html+foot(d);fitTexts(st);
   const bs=st.querySelector('.btns');if(bs){const y=bs.querySelector('.yes'),n=bs.querySelector('.no');const yw=y.offsetWidth,nw=n.offsetWidth,gap=14,tot=yw+nw+gap;y.style.left=(W-tot)/2+'px';n.style.left=(W-tot)/2+yw+gap+'px'}
  }
  function dodge(b){S.dodges++;if(S.dodges>7){finish('no');return}b.style.left=Math.round(Math.random()*(W-b.offsetWidth-20)+10)+'px';b.style.top=Math.round(Math.random()*(160-b.offsetHeight))+'px'}
@@ -1534,7 +1541,7 @@ $('mSimple').onclick=()=>setAdv(false);$('mAdv').onclick=()=>setAdv(true);
 function renderStrip(){
  const n=D.scenes.length;
  $('strip').innerHTML=D.scenes.map((s,i)=>`<button class="th" data-s="${i}" aria-current="${i===cur}" aria-label="Scene ${i+1}"><span>${i+1}</span><div class="sw" style="width:100%;height:100%"></div></button>`).join('')+`<button class="th" data-s="${n}" aria-current="${cur===n}" aria-label="Question scene"><span>?</span><div class="sw" style="width:100%;height:100%"></div></button>`+(n<8?`<button class="th add" data-add="1" aria-label="Add a scene">+</button>`:'');
- $('strip').querySelectorAll('.th[data-s]').forEach(b=>{const st=mountStage(b.querySelector('.sw'));const sc=sceneAt(+b.dataset.s);st.innerHTML=`<div style="position:absolute;inset:0;${bgCSS(D,sc.bg)}"></div>`+sceneHTML(D,sc,{})});
+ $('strip').querySelectorAll('.th[data-s]').forEach(b=>{const st=mountStage(b.querySelector('.sw'));const sc=sceneAt(+b.dataset.s);st.innerHTML=`<div style="position:absolute;inset:0;${bgCSS(D,sc.bg)}"></div>`+sceneHTML(D,sc,{});fitTexts(st)});
 }
 $('strip').onclick=e=>{const a=e.target.closest('[data-add]');if(a){addScene();return}const b=e.target.closest('[data-s]');if(b){cur=+b.dataset.s;sel=null;renderAll()}};
 function addScene(){if(D.scenes.length>=8)return;const th={bg:curScene().bg.c,ink:D.ink,acc:D.acc};D.scenes.splice(Math.min(cur+1,D.scenes.length),0,makeScene('words',{text:'A new scene'},th));cur=Math.min(cur+1,D.scenes.length-1);sel=null;commit();renderAll()}
@@ -1551,6 +1558,7 @@ function renderCanvas(){
  stage.innerHTML=`<div class="bgl" data-bg="1" style="position:absolute;inset:0;${bgCSS(D,sc.bg)}"></div>`+sceneHTML(D,sc,{edit:true,sel,adv})+
   (isAsk?`<div class="btns" style="color:${D.ink};pointer-events:none"><button class="yes" style="background:${D.acc};color:${D.accInk};left:62px;top:20px">${esc(D.yes)}</button><button class="no" style="color:${D.ink};left:206px;top:20px">${esc(D.no)}</button></div>`:`<div class="safe">Next button</div>`)+
   '<div class="guide v"></div><div class="guide h"></div>';
+ fitTexts(stage);
  cvK=+stage.dataset.k||1;
 }
 function elNode(id){return stage.querySelector(`.el[data-id="${id}"]`)}
