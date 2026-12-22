@@ -1644,7 +1644,7 @@ function bgPanel(){const b=curScene().bg;
  if(b.t==='grad'||b.t==='pattern')h+=`<div class="grp"><div class="lb">Second colour</div>${swatches('bg','c2',b.c2)}</div>`;
  if(b.t==='grad')h+=slider('bg','a','Angle',0,360,5,b.a||160,v=>v+'°');
  if(b.t==='pattern')h+=`<div class="grp"><div class="lb">Pattern</div>${chips('bg','p',[['dots','Dots'],['stripes','Stripes'],['grid','Grid'],['hearts','Hearts']],b.p)}</div>`;
- if(b.t==='img')h+=`<div class="grp"><label class="fileb">${b.src?'Change photo':'Upload a photo'}<input type="file" accept="image/*" data-file="bg"></label></div>${slider('bg','blur','Blur',0,24,1,bgBlur(b),v=>+v?v+'':'Off')}${slider('bg','dim','Darken',0,.7,.05,b.dim||0,v=>Math.round(v*100)+'%')}<p class="hint">Blur and darken make your words easier to read on top of a photo.</p>`;
+ if(b.t==='img')h+=`<div class="grp"><label class="fileb">${b.src?'Change photo':'Upload a photo'}<input type="file" accept="image/*" data-file="bg"></label>${b.src?'<div class="row" style="margin-top:8px"><button class="chip danger" data-do="bgNoPhoto">Remove photo</button></div>':''}</div>${slider('bg','blur','Blur',0,24,1,bgBlur(b),v=>+v?v+'':'Off')}${slider('bg','dim','Darken',0,.7,.05,b.dim||0,v=>Math.round(v*100)+'%')}<p class="hint">Blur and darken make your words easier to read on top of a photo.</p>`;
  h+=`<div class="row"><button class="chip" data-do="bgAll">Use this background on every scene</button></div>`;
  return h}
 function elLabel(e){if(e.type==='text')return e.role==='q'?'Your question':'\u201c'+((e.text||'Text').replace(/\s+/g,' ').slice(0,26))+((e.text||'').length>26?'\u2026':'')+'\u201d';
@@ -1741,6 +1741,7 @@ $('pb').addEventListener('click',ev=>{
  if(b.dataset.tpl){const k=b.dataset.tpl;if(tplArm!==k){tplArm=k;renderPanel();setTimeout(()=>{if(tplArm===k){tplArm=null;if(tab==='settings')renderPanel()}},3500);return}tplArm=null;const m=D.media;D=tplDoc(k);D.media=m;cur=0;sel=null;commit();renderAll();return}
  if(b.dataset.theme){const th=THEMES[b.dataset.theme];D.theme=b.dataset.theme;D.acc=th.acc;D.accInk=th.accInk;const oldInk=D.ink;D.ink=th.ink;[...D.scenes,D.ask].forEach(sc=>{sc.bg.c=th.bg;sc.bg.c2=th.acc;sc.els.forEach(e=>{if(e.type==='text'&&e.color===oldInk)e.color=th.ink;if(e.type==='sticker')e.color=th.acc})});commit();renderAll();return}
  const d=b.dataset.do;if(!d)return;
+ if(d==='bgNoPhoto'){const bb=curScene().bg;bb.src='';bb.t='solid';commit();renderAll();toast('Photo removed.');return}
  if(d==='del')delEl();else if(d==='dup')dupEl();else if(d==='up'||d==='down')layer(d);
  else if(d==='bgAll'){const src=curScene().bg;[...D.scenes,D.ask].forEach(sc=>sc.bg={...src});commit();renderAll()}
  else if(d==='sLeft'||d==='sRight'){const j=d==='sLeft'?cur-1:cur+1;const a=D.scenes;[a[cur],a[j]]=[a[j],a[cur]];cur=j;commit();renderAll()}
@@ -1796,6 +1797,7 @@ const sb=live?window.supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabaseAno
 if(live)$('protoBar').textContent='Beta: free pages are live. Paid plans open soon.';
 async function uploadMedia(doc,uidUser,pageId){
  const out=JSON.parse(JSON.stringify({...doc,media:{}}));
+ [...out.scenes,out.ask].forEach(sc=>{if(sc.bg&&sc.bg.t!=='img')sc.bg.src=''});
  const map={};
  for(const [id,data] of Object.entries(doc.media||{})){
   const used=JSON.stringify(out).includes('m:'+id);if(!used)continue;
@@ -1864,7 +1866,7 @@ $('pay').onclick=async()=>{
  if(!live){msg(plan==='free'?'':`In the live app, this opens secure checkout for ${plan==='plus'?'Plus ($3.99)':'Forever ($9.99)'}, then shows your link. Payments are not connected yet.`);return}
  if(plan!=='free'){msg('Paid plans open soon. For now, choose Free to get a 48-hour link.');return}
  if(plan==='free'&&D.scenes.length>3){msg('Free pages can have up to 3 scenes. Remove a scene, or wait for Plus.');return}
- if(plan==='free'&&hasPhotos(D)){msg('Photos are part of Plus. Remove them to share for free, or wait for Plus.');return}
+ if(plan==='free'&&hasPhotos(D)){msg('Photos are part of Plus. To share for free, remove them: tap a photo and press Delete, or for a photo background open the Scene tab and press Remove photo.');return}
  if(D.contactOn&&canReach(D)){const bad=CONTACTS.find(([k])=>contactProblem(k,C[k]));if(bad){msg(`Check your ${bad[1]}: ${contactProblem(bad[0],C[bad[0]])}`);return}
   if(!Object.keys(cleanContacts(C)).length){msg('Add at least one way for them to reach you, or untick “Let them reach me”.');return}}
  if(!$('adult').checked){msg('Please confirm that you and the recipient are 18 or older.');return}
@@ -1878,7 +1880,7 @@ $('pay').onclick=async()=>{
   const r=await publish(plan);
   if(r.status==='live')showDone(`${SITE}${/\.html$/.test(SITE)?'':'/'}?p=${encodeURIComponent(r.slug)}`,r);
   else msg(esc(r.message||'Your page is being checked. We will email you when it is live.'));
- }catch(err){const em=String(err&&err.message||err);if(err.problems&&err.problems.length)msg('Almost there:<br>'+err.problems.map(esc).join('<br>'));else if(/rate limit/i.test(em))msg('We\u2019ve sent a lot of sign-in emails just now. Check your inbox and spam folder for the latest one, or try again in a few minutes.');else if(/failed to fetch|network/i.test(em))msg('We couldn\u2019t reach the server. Check your internet connection and try again.');else msg(esc(ERRS[em]||('Something went wrong: '+em)))}
+ }catch(err){const em=String(err&&err.message||err);if(err.problems&&err.problems.length)msg('Almost there:<br>'+err.problems.map(esc).join('<br>'));else if(/rate limit/i.test(em))msg('We\u2019ve sent a lot of sign-in emails just now. Check your inbox and spam folder for the latest one, or try again in a few minutes.');else if(/row-level security/i.test(em))msg('Psst couldn\u2019t save part of your page (usually a photo). Please try again. If it keeps happening, email psstpages@gmail.com.');else if(/failed to fetch|network/i.test(em))msg('We couldn\u2019t reach the server. Check your internet connection and try again.');else msg(esc(ERRS[em]||('Something went wrong: '+em)))}
  finally{$('pay').disabled=false}
 };
 
