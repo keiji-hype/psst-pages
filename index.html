@@ -1400,8 +1400,15 @@ function patternCSS(b){const c=b.c,d=b.c2;
 function bgCSS(doc,b){
  if(b.t==='grad')return`background:linear-gradient(${b.a||160}deg,${b.c},${b.c2})`;
  if(b.t==='pattern')return`background:${patternCSS(b)}`;
- if(b.t==='img'){const s=srcOf(doc,b.src);return s?`background:linear-gradient(rgba(0,0,0,${b.dim||0}),rgba(0,0,0,${b.dim||0})),url("${s}") center/cover,${b.c}`:`background:${b.c}`}
+ if(b.t==='img'){const s=srcOf(doc,b.src);return s?`background:linear-gradient(rgba(0,0,0,${b.dim||0}),rgba(0,0,0,${b.dim||0})),url('${s}') center/cover,${b.c}`:`background:${b.c}`}
  return`background:${b.c}`}
+/* a scene background as its own layer; photos can be blurred (b.blur, 0-24 stage px, default 8) */
+const bgBlur=b=>Math.max(0,Math.min(24,b.blur==null||b.blur===''?8:+b.blur||0));
+function bgLayer(doc,b,cls,attr){const s=b.t==='img'?srcOf(doc,b.src):'';
+ const open=`<div${cls?` class="${cls}"`:''}${attr?' '+attr:''} style="position:absolute;inset:0;overflow:hidden;`;
+ if(!s)return open+bgCSS(doc,b)+'"></div>';
+ const bl=bgBlur(b),dim=+b.dim||0;
+ return open+`background:${b.c}"><div style="position:absolute;inset:${-bl*2}px;background:url('${s}') center/cover no-repeat;${bl?`filter:blur(${bl}px);`:''}pointer-events:none"></div>${dim?`<div style="position:absolute;inset:0;background:rgba(0,0,0,${dim});pointer-events:none"></div>`:''}</div>`}
 function elInner(doc,e,edit){
  if(e.type==='text'){const st=`font-family:'${e.font}',system-ui,sans-serif;font-size:${e.size}px;color:${e.color};font-weight:${e.bold?700:400};font-style:${e.italic?'italic':'normal'};text-align:${e.align};align-items:${e.align==='left'?'flex-start':e.align==='right'?'flex-end':'center'};line-height:${e.lh};letter-spacing:${e.ls}px;${e.outline?`-webkit-text-stroke:${Math.max(1.5,e.size/16)}px ${e.outlineC};paint-order:stroke fill;`:''}${e.shadow?'text-shadow:0 4px 14px rgba(0,0,0,.4);':''}`;
   const body=esc(e.text||(edit?'Tap to write':'')).replace(/\n/g,'<br>');
@@ -1480,15 +1487,15 @@ function Player(host,getDoc,opts={}){
   let html='';
   if(S.done){const yes=S.done==='yes',sc=d.ask,name=yes&&d.mode!=='signed'&&d.reveal?(S.revealed||d.sender||'').trim():'';
    const tight=yes&&S.contacts&&Object.keys(S.contacts).length;
-   html=`<div class="stage-bg" style="position:absolute;inset:0;${bgCSS(d,sc.bg)}"></div><div class="cen${tight?' tight':''}" style="color:${d.ink}">${yes?'<div class="k">They said yes</div>':''}<div class="big">${esc(yes?d.yesMsg:d.noMsg)}</div>${name?`<div class="card" style="background:rgba(255,255,255,.18);text-align:center"><small>It was</small><span class="big" style="font-size:34px">${esc(name)}</span></div>`:''}${yes&&S.contacts?reachHTML(d,S.contacts,name||(d.mode==='signed'?(d.sender||'').trim():'')):''}</div>${btn(d,'Read it again','again')}`;
+   html=`${bgLayer(d,sc.bg,'stage-bg')}<div class="cen${tight?' tight':''}" style="color:${d.ink}">${yes?'<div class="k">They said yes</div>':''}<div class="big">${esc(yes?d.yesMsg:d.noMsg)}</div>${name?`<div class="card" style="background:rgba(255,255,255,.18);text-align:center"><small>It was</small><span class="big" style="font-size:34px">${esc(name)}</span></div>`:''}${yes&&S.contacts?reachHTML(d,S.contacts,name||(d.mode==='signed'?(d.sender||'').trim():'')):''}</div>${btn(d,'Read it again','again')}`;
   }else if(cur==='intro'){const from=d.mode==='signed'&&d.sender.trim()?`From ${esc(d.sender.trim())}`:'From someone who knows you';
-   html=`<div style="position:absolute;inset:0;${bgCSS(d,d.ask.bg)}"></div><div class="cen" style="color:${d.ink}"><div class="env"><div class="b" style="background:${d.acc}"></div><div class="f" style="background:${d.acc};filter:brightness(.86)"></div><svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 35C8 26 0 19 0 10.5 0 4.7 4.6 0 10.3 0c4 0 7.6 2.3 9.7 5.7C22.1 2.3 25.7 0 29.7 0 35.4 0 40 4.7 40 10.5 40 19 32 26 20 35z" fill="${d.ask.bg.c}"/></svg></div><div class="k">${from}</div><div class="big">Someone has something to tell you.</div></div>${btn(d,'Open it','next')}`;
+   html=`${bgLayer(d,d.ask.bg)}<div class="cen" style="color:${d.ink}"><div class="env"><div class="b" style="background:${d.acc}"></div><div class="f" style="background:${d.acc};filter:brightness(.86)"></div><svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 35C8 26 0 19 0 10.5 0 4.7 4.6 0 10.3 0c4 0 7.6 2.3 9.7 5.7C22.1 2.3 25.7 0 29.7 0 35.4 0 40 4.7 40 10.5 40 19 32 26 20 35z" fill="${d.ask.bg.c}"/></svg></div><div class="k">${from}</div><div class="big">Someone has something to tell you.</div></div>${btn(d,'Open it','next')}`;
   }else if(cur==='hints'){const hs=d.hints.filter(h=>h&&h.trim());
-   html=`<div style="position:absolute;inset:0;${bgCSS(d,d.ask.bg)}"></div><div class="cen" style="color:${d.ink};justify-content:flex-start;padding-top:70px"><div class="k">Guess who?</div>${hs.slice(0,S.hint+1).map((h,i)=>`<div class="card a-rise" style="background:rgba(255,255,255,.18)"><small>Hint ${i+1}</small>${esc(h)}</div>`).join('')}</div>${btn(d,S.hint<hs.length-1?'Another hint':'I am ready',S.hint<hs.length-1?'hint':'next')}`;
+   html=`${bgLayer(d,d.ask.bg)}<div class="cen" style="color:${d.ink};justify-content:flex-start;padding-top:70px"><div class="k">Guess who?</div>${hs.slice(0,S.hint+1).map((h,i)=>`<div class="card a-rise" style="background:rgba(255,255,255,.18)"><small>Hint ${i+1}</small>${esc(h)}</div>`).join('')}</div>${btn(d,S.hint<hs.length-1?'Another hint':'I am ready',S.hint<hs.length-1?'hint':'next')}`;
   }else if(cur==='ask'){const k=S.shrink;
-   html=`<div style="position:absolute;inset:0;${bgCSS(d,d.ask.bg)}"></div>${sceneHTML(d,d.ask,{play:true})}<div class="btns" style="color:${d.ink}"><button class="yes" data-act="yes" style="background:${d.acc};color:${d.accInk};left:46px;top:20px;transform:scale(${1+k*.12})">${esc(d.yes||'Yes')}</button><button class="no" data-act="no" style="color:${d.ink};left:206px;top:20px;transform:scale(${Math.max(.45,1-k*.14)})">${esc(d.no||'No')}</button></div>`;
+   html=`${bgLayer(d,d.ask.bg)}${sceneHTML(d,d.ask,{play:true})}<div class="btns" style="color:${d.ink}"><button class="yes" data-act="yes" style="background:${d.acc};color:${d.accInk};left:46px;top:20px;transform:scale(${1+k*.12})">${esc(d.yes||'Yes')}</button><button class="no" data-act="no" style="color:${d.ink};left:206px;top:20px;transform:scale(${Math.max(.45,1-k*.14)})">${esc(d.no||'No')}</button></div>`;
   }else{const sc=d.scenes[cur];
-   html=`<div style="position:absolute;inset:0;${bgCSS(d,sc.bg)}"></div>${sceneHTML(d,sc,{play:true})}${btn(d,cur===d.scenes.length-1?'And so…':'Next','next')}`;
+   html=`${bgLayer(d,sc.bg)}${sceneHTML(d,sc,{play:true})}${btn(d,cur===d.scenes.length-1?'And so…':'Next','next')}`;
   }
   st.innerHTML=html+foot(d);fitTexts(st);
   const bs=st.querySelector('.btns');if(bs){const y=bs.querySelector('.yes'),n=bs.querySelector('.no');const yw=y.offsetWidth,nw=n.offsetWidth,gap=14,tot=yw+nw+gap;y.style.left=(W-tot)/2+'px';n.style.left=(W-tot)/2+yw+gap+'px'}
@@ -1541,7 +1548,7 @@ $('mSimple').onclick=()=>setAdv(false);$('mAdv').onclick=()=>setAdv(true);
 function renderStrip(){
  const n=D.scenes.length;
  $('strip').innerHTML=D.scenes.map((s,i)=>`<button class="th" data-s="${i}" aria-current="${i===cur}" aria-label="Scene ${i+1}"><span>${i+1}</span><div class="sw" style="width:100%;height:100%"></div></button>`).join('')+`<button class="th" data-s="${n}" aria-current="${cur===n}" aria-label="Question scene"><span>?</span><div class="sw" style="width:100%;height:100%"></div></button>`+(n<8?`<button class="th add" data-add="1" aria-label="Add a scene">+</button>`:'');
- $('strip').querySelectorAll('.th[data-s]').forEach(b=>{const st=mountStage(b.querySelector('.sw'));const sc=sceneAt(+b.dataset.s);st.innerHTML=`<div style="position:absolute;inset:0;${bgCSS(D,sc.bg)}"></div>`+sceneHTML(D,sc,{});fitTexts(st)});
+ $('strip').querySelectorAll('.th[data-s]').forEach(b=>{const st=mountStage(b.querySelector('.sw'));const sc=sceneAt(+b.dataset.s);st.innerHTML=bgLayer(D,sc.bg)+sceneHTML(D,sc,{});fitTexts(st)});
 }
 $('strip').onclick=e=>{const a=e.target.closest('[data-add]');if(a){addScene();return}const b=e.target.closest('[data-s]');if(b){cur=+b.dataset.s;sel=null;renderAll()}};
 function addScene(){if(D.scenes.length>=8)return;const th={bg:curScene().bg.c,ink:D.ink,acc:D.acc};D.scenes.splice(Math.min(cur+1,D.scenes.length),0,makeScene('words',{text:'A new scene'},th));cur=Math.min(cur+1,D.scenes.length-1);sel=null;commit();renderAll()}
@@ -1555,7 +1562,7 @@ function renderCanvas(){
  if(!stage||!cv.contains(stage)){stage=mountStage(cv)}
  const sc=curScene(),isAsk=cur===D.scenes.length;
  cv.classList.toggle('adv',adv);
- stage.innerHTML=`<div class="bgl" data-bg="1" style="position:absolute;inset:0;${bgCSS(D,sc.bg)}"></div>`+sceneHTML(D,sc,{edit:true,sel,adv})+
+ stage.innerHTML=bgLayer(D,sc.bg,'bgl','data-bg="1"')+sceneHTML(D,sc,{edit:true,sel,adv})+
   (isAsk?`<div class="btns" style="color:${D.ink};pointer-events:none"><button class="yes" style="background:${D.acc};color:${D.accInk};left:62px;top:20px">${esc(D.yes)}</button><button class="no" style="color:${D.ink};left:206px;top:20px">${esc(D.no)}</button></div>`:`<div class="safe">Next button</div>`)+
   '<div class="guide v"></div><div class="guide h"></div>';
  fitTexts(stage);
@@ -1611,7 +1618,7 @@ function bgPanel(){const b=curScene().bg;
  if(b.t==='grad'||b.t==='pattern')h+=`<div class="grp"><div class="lb">Second colour</div>${swatches('bg','c2',b.c2)}</div>`;
  if(b.t==='grad')h+=slider('bg','a','Angle',0,360,5,b.a||160,v=>v+'°');
  if(b.t==='pattern')h+=`<div class="grp"><div class="lb">Pattern</div>${chips('bg','p',[['dots','Dots'],['stripes','Stripes'],['grid','Grid'],['hearts','Hearts']],b.p)}</div>`;
- if(b.t==='img')h+=`<div class="grp"><label class="fileb">${b.src?'Change photo':'Upload a photo'}<input type="file" accept="image/*" data-file="bg"></label></div>${slider('bg','dim','Darken',0,.7,.05,b.dim||0,v=>Math.round(v*100)+'%')}`;
+ if(b.t==='img')h+=`<div class="grp"><label class="fileb">${b.src?'Change photo':'Upload a photo'}<input type="file" accept="image/*" data-file="bg"></label></div>${slider('bg','blur','Blur',0,24,1,bgBlur(b),v=>+v?v+'':'Off')}${slider('bg','dim','Darken',0,.7,.05,b.dim||0,v=>Math.round(v*100)+'%')}<p class="hint">Blur and darken make your words easier to read on top of a photo.</p>`;
  h+=`<div class="row"><button class="chip" data-do="bgAll">Use this background on every scene</button></div>`;
  return h}
 function elPanel(e){
@@ -1676,16 +1683,16 @@ function renderPanel(){
 $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;renderPanel()}};
 function setVal(t,k,v){
  if(t==='el'){const e=selEl();if(!e)return;if(['size','zoom','radius','o','r','ls','lh'].includes(k))v=+v;e[k]=v}
- else if(t==='bg'){const b=curScene().bg;if(['a','dim'].includes(k))v=+v;b[k]=v}
+ else if(t==='bg'){const b=curScene().bg;if(['a','dim','blur'].includes(k))v=+v;b[k]=v}
  else if(t==='doc')D[k]=v;
  else if(t==='hint')D.hints[+k]=v;
  else if(t==='all'){curScene().els.forEach(e=>e.anim=v)}
 }
-$('pb').addEventListener('input',ev=>{const x=ev.target;if(!x.dataset.k||x.type==='file')return;setVal(x.dataset.t,x.dataset.k,x.value);const o=$('pb').querySelector(`[data-o="${x.dataset.k}"]`);if(o&&x.type==='range'){const f={size:v=>v+'px',zoom:v=>(+v).toFixed(2)+'×',radius:v=>v+'px',o:v=>Math.round(v*100)+'%',r:v=>v+'°',ls:v=>v+'px',lh:v=>(+v).toFixed(2),a:v=>v+'°',dim:v=>Math.round(v*100)+'%'}[x.dataset.k];o.textContent=f?f(x.value):x.value}
+$('pb').addEventListener('input',ev=>{const x=ev.target;if(!x.dataset.k||x.type==='file')return;setVal(x.dataset.t,x.dataset.k,x.value);const o=$('pb').querySelector(`[data-o="${x.dataset.k}"]`);if(o&&x.type==='range'){const f={size:v=>v+'px',zoom:v=>(+v).toFixed(2)+'×',radius:v=>v+'px',o:v=>Math.round(v*100)+'%',r:v=>v+'°',ls:v=>v+'px',lh:v=>(+v).toFixed(2),a:v=>v+'°',dim:v=>Math.round(v*100)+'%',blur:v=>+v?v+'':'Off'}[x.dataset.k];o.textContent=f?f(x.value):x.value}
  if(x.tagName==='TEXTAREA'){const l=x.previousElementSibling&&x.previousElementSibling.querySelector('span');if(l)l.textContent=x.value.length+'/220'}
  renderCanvas()});
 $('pb').addEventListener('change',ev=>{const x=ev.target;
- if(x.dataset.file){const f=x.files&&x.files[0];readImage(f).then(src=>{if(x.dataset.file==='el'){const e=selEl();if(e)e.src=src}else if(x.dataset.file==='bg'){curScene().bg.src=src}else{addEl({type:'img',src,x:60,y:140,w:240,h:280,zoom:1,radius:20,frame:''});return}commit();renderAll()}).catch(err=>toast(err.message));return}
+ if(x.dataset.file){const f=x.files&&x.files[0];readImage(f).then(src=>{if(x.dataset.file==='el'){const e=selEl();if(e)e.src=src}else if(x.dataset.file==='bg'){const bb=curScene().bg;bb.src=src;bb.t='img';if(bb.blur==null)bb.blur=8}else{addEl({type:'img',src,x:60,y:140,w:240,h:280,zoom:1,radius:20,frame:''});return}commit();renderAll()}).catch(err=>toast(err.message));return}
  if(x.dataset.k){commit();renderStrip()}});
 $('pb').addEventListener('click',ev=>{
  const b=ev.target.closest('button');if(!b)return;
