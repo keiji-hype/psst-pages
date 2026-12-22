@@ -334,6 +334,11 @@ nav .nl+.navmine{margin-left:4px}
 .mempty{text-align:center;padding:30px 10px;display:grid;gap:12px;justify-items:center;color:var(--mute)}
 .mempty b{color:var(--ink);font-size:18px}
 @media(max-width:560px){.mine{align-items:flex-end;padding:0}.mbox{border-radius:24px 24px 0 0;max-height:94svh;padding:16px 14px max(16px,env(safe-area-inset-bottom))}.mhead{top:-16px}}
+.atabs{display:flex;gap:6px;margin:-4px 0 14px;background:#fff;border:2px solid var(--line);border-radius:99px;padding:4px;position:sticky;top:44px;z-index:2}
+.atabs button{all:unset;cursor:pointer;flex:1;text-align:center;min-height:38px;border-radius:99px;font-weight:700;font-size:14.5px;display:grid;place-items:center}
+.atabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.acc{display:grid;gap:12px}.acc .pc b{font:600 17px Fredoka,system-ui,sans-serif}.acc .pc small{color:var(--mute);font-size:13.5px;line-height:1.45}
+.acc .pc.danger{border-color:#f6c9d3}.acc .row{gap:8px}
 #pb select{width:100%;min-height:44px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
 /* sender contacts */
 .reach{width:100%;margin-top:14px}.reach small{display:block;font:700 13px Figtree,system-ui,sans-serif;opacity:.85;margin-bottom:8px}
@@ -415,7 +420,8 @@ footer{padding-bottom:max(20px,env(safe-area-inset-bottom))}
 <div id="recv" aria-label="Psst page"></div>
 <div class="mine" id="mine" role="dialog" aria-modal="true" aria-labelledby="mineT">
   <div class="mbox">
-    <div class="mhead"><h3 id="mineT">My pages</h3><button type="button" class="ib" id="mineRf" aria-label="Refresh">↻</button><button type="button" class="ib" id="minex">Close</button></div>
+    <div class="mhead"><h3 id="mineT">Your account</h3><button type="button" class="ib" id="mineRf" aria-label="Refresh">↻</button><button type="button" class="ib" id="minex">Close</button></div>
+    <div class="atabs" role="tablist"><button role="tab" data-at="pages" aria-selected="true">My pages</button><button role="tab" data-at="settings" aria-selected="false">Settings</button></div>
     <div id="mineBody" aria-live="polite"></div>
   </div>
 </div>
@@ -1465,8 +1471,9 @@ function reachHTML(d,c,who){const ct=Object.entries(c||{}).filter(([k,v])=>CRE[k
 function contactsBlock(d,pre){
  if(!canReach(d))return`<p class="hint">Want them to be able to message you after a yes? Sign the page, or turn on \u201cReveal my name if they say yes\u201d, then you can add your WhatsApp or socials.</p>`;
  let h=`<label class="ckl"><input type="checkbox" data-cc="1"${d.contactOn?' checked':''}> <span>Let them reach me after a yes<small>Shown only after they tap yes, next to your name. Never on a no.</small></span></label>`;
- if(d.contactOn)h+=`<div class="cfields">${CONTACTS.map(([k,l,lab,ph])=>{const p=contactProblem(k,C[k]);return`<div class="cf"><label for="${pre}c-${k}">${l}<span>${lab}</span></label><input type="text" id="${pre}c-${k}" data-c="${k}" value="${esc(C[k]||'')}" placeholder="${ph}" autocomplete="off" autocapitalize="off" spellcheck="false"${k==='whatsapp'?' inputmode="tel"':''}${p?' aria-invalid="true"':''} maxlength="60"><small class="cerr" data-ce="${k}">${esc(p)}</small></div>`}).join('')}</div>`;
+ if(d.contactOn)h+=contactFields(pre);
  return h}
+function contactFields(pre){return`<div class="cfields">${CONTACTS.map(([k,l,lab,ph])=>{const p=contactProblem(k,C[k]);return`<div class="cf"><label for="${pre}c-${k}">${l}<span>${lab}</span></label><input type="text" id="${pre}c-${k}" data-c="${k}" value="${esc(C[k]||'')}" placeholder="${ph}" autocomplete="off" autocapitalize="off" spellcheck="false"${k==='whatsapp'?' inputmode="tel"':''}${p?' aria-invalid="true"':''} maxlength="60"><small class="cerr" data-ce="${k}">${esc(p)}</small></div>`}).join('')}</div>`}
 function renderReachBox(){const b=$('reachBox');if(b)b.innerHTML=contactsBlock(D,'d')}
 document.addEventListener('input',ev=>{const x=ev.target;if(!x.dataset||!x.dataset.c)return;const k=x.dataset.c;C[k]=x.value;saveC();
  const p=contactProblem(k,x.value);document.querySelectorAll(`[data-ce="${k}"]`).forEach(m=>m.textContent=p);document.querySelectorAll(`[data-c="${k}"]`).forEach(i=>{if(i!==x)i.value=x.value;if(p)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid')})});
@@ -1899,7 +1906,7 @@ function mineCard(p){const [cls,label]=pageState(p),paid=p.plan==='plus'||p.plan
 async function loadMine(){const B=$('mineBody');
  if(!live){mineLast=DEMO_PAGES;B.innerHTML=`<p class="hint" style="margin-bottom:10px">Preview with example pages. In the live app, your real pages and answers show here.</p><div class="mlist">${DEMO_PAGES.map(mineCard).join('')}</div>`;return}
  const {data:{session}}=await sb.auth.getSession();
- if(!session){B.innerHTML=`<div class="mempty"><b>Sign in to see your pages</b><span>Use the same Google account you shared them with.</span><button type="button" class="gbtn" id="mineG" style="max-width:320px">${$('gsign').innerHTML}</button></div>`;
+ if(!session){B.innerHTML=`<div class="mempty"><b>Sign in to see your ${accTab==='settings'?'account':'pages'}</b><span>Use the same Google account you shared your pages with.</span><button type="button" class="gbtn" id="mineG" style="max-width:320px">${$('gsign').innerHTML}</button></div>`;
   $('mineG').onclick=async()=>{markResume('mine');const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:HOME}});if(error)B.insertAdjacentHTML('beforeend','<p class="hint">Google sign-in didn\u2019t work. Try again.</p>')};return}
  B.innerHTML='<p class="hint">Loading\u2026</p>';
  const {data,error}=await sb.rpc('my_pages');
@@ -1907,10 +1914,47 @@ async function loadMine(){const B=$('mineBody');
  mineLast=data||[];
  B.innerHTML=mineLast.length?`<p class="hint" style="margin-bottom:10px">Signed in as ${esc(session.user.email||'you')}</p><div class="mlist">${mineLast.map(mineCard).join('')}</div>`:`<div class="mempty"><b>No pages yet</b><span>Pages you share show up here, with their answers.</span><button class="cta" id="mineMake">Make one</button></div>`;
  if($('mineMake'))$('mineMake').onclick=()=>{closeMine();$('make').scrollIntoView()}}
+let accTab='pages',accSession=null;
+function setAccTab(t){accTab=t;document.querySelectorAll('.atabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.at===t?'true':'false'));$('mineRf').hidden=t!=='pages';mineDel=null;t==='pages'?loadMine():loadSettings()}
+document.querySelector('.atabs').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(b)setAccTab(b.dataset.at)});
+async function loadSettings(){const B=$('mineBody');let email='you@example.com';
+ if(live){const {data:{session}}=await sb.auth.getSession();accSession=session;
+  if(!session){await loadMine();return}
+  email=session.user.email||'your account';
+  const {data:pr}=await sb.from('profiles').select('contacts').eq('id',session.user.id).maybeSingle();
+  if(pr&&pr.contacts&&Object.keys(pr.contacts).length){for(const [k] of CONTACTS)C[k]=pr.contacts[k]||'';saveC()}}
+ B.innerHTML=`<div class="acc">
+ ${live?'':'<p class="hint">Preview. In the live app these settings are saved to your account.</p>'}
+ <div class="pc"><b>Signed in</b><div class="row" style="justify-content:space-between;align-items:center"><span style="overflow-wrap:anywhere">${esc(email)}</span><button class="chip" id="accOut">Sign out</button></div></div>
+ <div class="pc"><b>How people can reach you</b><small>Saved to your account, so they follow you to any phone or laptop. They\u2019re only shown on pages where you tick \u201cLet them reach me\u201d, and only after the person says yes.</small>${contactFields('a')}<div class="row"><button class="cta" id="accSave">Save contacts</button></div><small id="accSaveMsg" role="status"></small></div>
+ <div class="pc"><b>Your data</b><small>Download a copy of everything your account holds: your pages, their answers and your contacts.</small><div class="row"><button class="chip" id="accDl">Download my data</button></div><small id="accDlMsg" role="status"></small></div>
+ <div class="pc danger"><b>Delete my account</b><small>Permanently deletes all your pages, photos, answers and contacts, and signs you out everywhere. Links you\u2019ve shared stop working. This can\u2019t be undone. If you bought a plan, we keep the payment record for 7 years because tax law requires it, but not your pages.</small>
+  <div class="row"><button class="chip del" id="accDel">Delete my account</button></div>
+  <div id="accDelBox" hidden><label for="accDelIn" style="font-weight:700;font-size:14px">Type DELETE to confirm</label><div class="row"><input type="text" id="accDelIn" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="cta" id="accDelGo" style="background:#b3123b;color:#fff">Delete forever</button></div><small id="accDelMsg" role="status"></small></div></div>
+ </div>`;
+ $('accOut').onclick=async()=>{if(live){await sb.auth.signOut()}closeMine();toast('Signed out.')};
+ $('accSave').onclick=async()=>{const m=$('accSaveMsg'),bad=CONTACTS.find(([k])=>contactProblem(k,C[k]));if(bad){m.textContent=`Check your ${bad[1]}: ${contactProblem(bad[0],C[bad[0]])}`;return}
+  if(!live){m.textContent='Saved on this device. In the live app they\u2019re saved to your account too.';return}
+  const {error}=await sb.from('profiles').update({contacts:cleanContacts(C)}).eq('id',accSession.user.id);m.textContent=error?'Couldn\u2019t save. Check your details and try again.':'Saved.'};
+ $('accDl').onclick=async()=>{const m=$('accDlMsg');let data;
+  if(!live)data={note:'Preview data',account:{email},contacts:cleanContacts(C),pages:DEMO_PAGES};
+  else{m.textContent='Preparing\u2026';const {data:pages,error}=await sb.from('pages').select('id,slug,status,plan,created_at,published_at,expires_at,answer,answered_at,doc').order('created_at',{ascending:false});
+   if(error){m.textContent='Couldn\u2019t prepare your data. Try again.';return}
+   data={exported_at:new Date().toISOString(),account:{email,created_at:accSession.user.created_at},contacts:cleanContacts(C),pages}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='psst-my-data.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);m.textContent='Downloaded.'};
+ $('accDel').onclick=()=>{$('accDelBox').hidden=false;$('accDelIn').focus()};
+ $('accDelGo').onclick=async()=>{const m=$('accDelMsg');if($('accDelIn').value.trim().toUpperCase()!=='DELETE'){m.textContent='Type DELETE to confirm.';return}
+  if(!live){m.textContent='Preview only. In the live app this deletes your account.';return}
+  $('accDelGo').disabled=true;m.textContent='Deleting\u2026';
+  const {error}=await sb.functions.invoke('delete-account',{body:{confirm:'DELETE'}});
+  if(error){let b={};try{b=await error.context.json()}catch(e){}m.textContent=b.error==='contact_us'?'Please email psstpages@gmail.com to close this account.':'Couldn\u2019t delete your account. Try again, or email psstpages@gmail.com.';$('accDelGo').disabled=false;return}
+  try{['psst-draft-v2','psst-page-id','psst-contacts','psst-resume','psst-resume-to'].forEach(k=>localStorage.removeItem(k))}catch(e){}
+  await sb.auth.signOut();for(const k in C)delete C[k];
+  $('mineBody').innerHTML='<div class="mempty"><b>Your account has been deleted</b><span>All your pages, photos and contacts are gone. Thanks for trying Psst Pages.</span></div>'}}
 let mineFocus=null;
-async function openMine(){mineFocus=document.activeElement;mineDel=null;$('mine').classList.add('open');document.body.style.overflow='hidden';await loadMine();$('minex').focus()}
+async function openMine(t){mineFocus=document.activeElement;$('mine').classList.add('open');document.body.style.overflow='hidden';setAccTab(t||'pages');$('minex').focus()}
 function closeMine(){$('mine').classList.remove('open');document.body.style.overflow='';if(mineFocus)mineFocus.focus()}
-$('mineBtn').onclick=openMine;$('minex').onclick=closeMine;$('mineRf').onclick=()=>{mineDel=null;loadMine()};
+$('mineBtn').onclick=()=>openMine('pages');$('minex').onclick=closeMine;$('mineRf').onclick=()=>{mineDel=null;loadMine()};
 $('mine').addEventListener('click',async e=>{if(e.target.id==='mine'){closeMine();return}
  const b=e.target.closest('[data-m]');if(!b)return;const card=b.closest('.pc'),p=(mineLast||[]).find(x=>String(x.id)===card.dataset.id);if(!p)return;const a=b.dataset.m;
  if(a==='copy')navigator.clipboard.writeText(linkOf(p.slug)).then(()=>{b.textContent='Copied'}).catch(()=>{});
